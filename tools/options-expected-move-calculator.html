@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options Expected Move Calculator — Free | Vinay Duvvada</title>
+    <meta name="description" content="Free options expected move calculator. Turn implied volatility into a 1-SD price range, check it against the straddle, and see the odds for your target price. 100% free, private, and runs entirely in your browser — no data leaves your device.">
+    <link rel="canonical" href="https://vinayduvvada.github.io/tools/options-expected-move-calculator.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Vinay Duvvada">
+    <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinay Duvvada">
+    <meta property="og:title" content="Options Expected Move Calculator — Free">
+    <meta property="og:description" content="Turn implied volatility into a 1-SD price range, check it against the straddle, and see the odds for your target. Free, private, no sign-up.">
+    <meta property="og:url" content="https://vinayduvvada.github.io/tools/options-expected-move-calculator.html">
+    <meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Options Expected Move Calculator — Free">
+    <meta name="twitter:description" content="Turn implied volatility into a 1-SD price range, check it against the straddle, and see the odds for your target. Free, private, no sign-up.">
+    <meta name="twitter:image" content="https://vinayduvvada.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vinayduvvada.github.io/#person",
+          "name": "Vinay Duvvada",
+          "url": "https://vinayduvvada.github.io/",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 12+ years of experience designing, developing, and scaling enterprise applications across e-commerce, ticketing, automobile, insurance, and cloud domains. Currently at ServiceNow, previously at Microsoft.",
+          "knowsAbout": ["Distributed Systems", "Microservices", "Event-Driven Architecture", "AI", "Machine Learning", "Java", "Python", "JavaScript", "Chrome Extensions"],
+          "sameAs": [
+            "https://github.com/vinayduvvada",
+            "https://linkedin.com/in/vinayduvvada",
+            "https://vinayduvvada.github.io/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vinayduvvada.github.io/#website",
+          "url": "https://vinayduvvada.github.io/",
+          "name": "Vinay Duvvada",
+          "author": { "@id": "https://vinayduvvada.github.io/#person" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/options-expected-move.css">
+</head>
+<body>
+    <!-- Header — same as index.html, with Tools added -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html" class="active">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="planner-page">
+        <section class="section planner-hero">
+            <div class="section-container">
+                <p class="planner-eyebrow"><i class="fas fa-chart-line"></i> Free tool &middot; No sign-up &middot; Private by design</p>
+                <h1 class="planner-title">Options Expected Move Calculator</h1>
+                <p class="planner-subtitle">
+                    Options prices already contain a forecast of how far the underlying can move —
+                    the expected move. Enter the price, implied volatility, and days to expiry to see
+                    the 1-SD range, check it against the at-the-money straddle, and get the odds for
+                    any target price. Everything runs in your browser — nothing is uploaded or stored on a server.
+                </p>
+
+                <div class="planner-presets" role="group" aria-label="Presets">
+                    <button type="button" class="preset-btn" data-preset="spy">
+                        <i class="fas fa-star"></i> Sample: SPY &middot; $689.81 &middot; 30% IV &middot; 7 days
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="qqq">
+                        <i class="fas fa-chart-column"></i> QQQ &middot; 30 days
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="day">
+                        <i class="fas fa-bolt"></i> 1-day move
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section planner-main">
+            <div class="section-container planner-grid">
+
+                <!-- Inputs -->
+                <form class="planner-card planner-form" id="calcForm" novalidate>
+                    <h2><i class="fas fa-sliders"></i> Your underlying</h2>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Ticker <span class="field-hint">— optional, just a label</span></span>
+                            <input type="text" id="ticker" maxlength="10" placeholder="e.g. SPY" autocomplete="off">
+                        </label>
+                        <label class="field">
+                            <span>Current price <span class="field-hint">$</span></span>
+                            <input type="number" id="price" min="0.01" max="1000000" step="0.01" placeholder="e.g. 689.81" required>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Implied volatility <span class="field-hint">% / year</span></span>
+                            <input type="number" id="iv" min="0.1" max="300" step="0.1" placeholder="e.g. 30" required>
+                            <small class="field-note">Use the at-the-money IV of the expiry nearest your horizon. No IV handy? The VIX is the S&amp;P 500's 30-day IV — a rough proxy for SPY.</small>
+                        </label>
+                        <label class="field">
+                            <span>Days to expiration <span class="field-hint">calendar days</span></span>
+                            <input type="number" id="dte" min="0" max="365" step="1" placeholder="e.g. 7" required>
+                            <small class="field-note">0 = same-day (0DTE) expiry, treated as ~1/3 of a day of remaining session.</small>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span>At-the-money straddle price <span class="field-hint">$ — optional</span></span>
+                        <input type="number" id="straddle" min="0" max="100000" step="0.01" placeholder="e.g. 22.93">
+                        <small class="field-note">Call + put at the strike nearest the current price. Used to cross-check the IV-based move — a straddle is worth about 0.8&times; one standard deviation.</small>
+                    </label>
+
+                    <label class="field">
+                        <span>Target price <span class="field-hint">$ — optional</span></span>
+                        <input type="number" id="target" min="0.01" max="1000000" step="0.01" placeholder="e.g. 720">
+                        <small class="field-note">A level you care about — a strike, a support/resistance level, or a profit target. The tool reports the odds of finishing above or below it.</small>
+                    </label>
+
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate</button>
+                        <button type="button" class="btn btn-outline" id="sampleBtn"><i class="fas fa-flask"></i> Try sample data</button>
+                        <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+                        <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
+                    </div>
+                    <p class="form-note" id="copyNote" hidden>Link copied — it contains only the numbers above, no personal data.</p>
+                </form>
+
+                <!-- Results -->
+                <div class="planner-results" aria-live="polite">
+                    <div class="result-cards">
+                        <div class="result-card result-card--primary">
+                            <span class="result-label">Expected move (1 SD)</span>
+                            <strong class="result-value" id="resultMove">—</strong>
+                            <span class="result-sub" id="resultMoveSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">1 SD range (~68%)</span>
+                            <strong class="result-value" id="resultRange">—</strong>
+                            <span class="result-sub" id="resultRangeSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">2 SD range (~95%)</span>
+                            <strong class="result-value" id="resultRange2">—</strong>
+                            <span class="result-sub" id="resultRange2Sub">—</span>
+                        </div>
+                        <div class="result-card result-card--save">
+                            <span class="result-label">Daily expected move</span>
+                            <strong class="result-value" id="resultDaily">—</strong>
+                            <span class="result-sub" id="resultDailySub">—</span>
+                        </div>
+                    </div>
+
+                    <div class="planner-card target-box" id="targetBox" hidden>
+                        <h3><i class="fas fa-bullseye"></i> Your target</h3>
+                        <p id="targetText"></p>
+                    </div>
+
+                    <div class="planner-card arm-box" id="straddleBox" hidden>
+                        <h3><i class="fas fa-scale-balanced"></i> Straddle cross-check</h3>
+                        <p id="straddleText"></p>
+                    </div>
+
+                    <div class="planner-card chart-card">
+                        <h3><i class="fas fa-chart-area"></i> Where price could land by expiry</h3>
+                        <canvas id="distChart" width="640" height="260" aria-label="Normal distribution chart of possible prices at expiry, with the 1-SD and 2-SD ranges shaded"></canvas>
+                        <p class="chart-legend"><span class="legend-extra"></span> 1 SD range (~68%) &nbsp; <span class="legend-standard"></span> 2 SD range (~95%) &nbsp; <span class="legend-gold"></span> Straddle breakevens</p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-table"></i> Expected move by horizon</h3>
+                            <div class="schedule-controls">
+                                <button type="button" class="btn btn-outline btn-small" id="exportCsvBtn"><i class="fas fa-download"></i> Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr><th>Horizon</th><th>Expected move</th><th>% of price</th><th>1 SD range</th></tr>
+                                </thead>
+                                <tbody id="scenarioBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">Moves grow with the square root of time, not with time: a 30-day move is about twice a 7-day move, not four times. IV rows show the same horizon at 25% lower and higher volatility.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt planner-faq">
+            <div class="section-container">
+                <h2 class="section-title">How it works</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-square-root-variable"></i> The formula</h3>
+                        <p>Expected move = price &times; implied volatility &times; &radic;(days &divide; 365). Implied volatility is quoted per year, so the square-root term rescales it to your horizon. A one-standard-deviation range holds about 68% of outcomes; two standard deviations about 95% — under a normal model.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-lock"></i> Is my data private?</h3>
+                        <p>Yes. All calculations run in your browser with JavaScript. No account, no tracking, no server — your numbers never leave this page. They are saved only in your own browser (localStorage) if you want them remembered, and the share link encodes only the numbers above.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-triangle-exclamation"></i> What it is not</h3>
+                        <p>This is a priced range, not a forecast or a price target. It says nothing about direction — up and down are equally likely in the model. Real returns have fatter tails than a normal distribution, and earnings, news, and jumps can blow past the range. About one expiry in three lands outside the 1-SD range.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-scale-balanced"></i> Is this financial advice?</h3>
+                        <p>No — this is an educational calculator. It does not tell you what to buy or sell, which strike to pick, or whether a trade is a good idea. Options can lose their full value quickly. Talk to a licensed professional for advice specific to you.</p>
+                    </div>
+                </div>
+                <p class="sources-note">Formula and conventions: OptionsMath, "Expected Move Calculator" (https://www.optionsmath.com/expected-move/) and OptionsTrading.org, "Expected Move Explained: Formula, Straddle Method, Examples" (https://www.optionstrading.org/blog/how-to-calculate-expected-move/). Sample data is illustrative: SPY closed at $689.81 on Friday, November 20, 2026; the 30% IV and $22.93 straddle are example values, not live quotes — always use your broker's current IV.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer — same as index.html, with Tools added -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
+                <p>Building, writing, and sharing — one commit at a time.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigate</h4>
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/options-expected-move.js"></script>
+</body>
+</html>
