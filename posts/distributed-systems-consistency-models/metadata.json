@@ -1,9 +1,1 @@
-{
-    "id": "distributed-systems-consistency-models",
-    "title": "Consistency Models in Distributed Systems: CAP, PACELC, and Beyond",
-    "excerpt": "Understanding consistency vs. availability tradeoffs is fundamental to building reliable distributed systems. Explore CAP theorem, PACELC, strong vs. eventual consistency, and when to use each.",
-    "date": "June 18, 2025",
-    "readTime": "10 min read",
-    "coverImage": "cover.svg",
-    "tags": ["Distributed Systems", "Architecture", "CAP Theorem", "Consistency"]
-}
+{"coverImage":"cover.svg","date":"June 18, 2025","excerpt":"Understanding consistency vs. availability tradeoffs is fundamental to building reliable distributed systems. Explore CAP theorem, PACELC, strong vs. eventual consistency, and when to use each.","id":"distributed-systems-consistency-models","readTime":"10 min read","tags":["Distributed Systems","Architecture","CAP Theorem","Consistency"],"title":"Consistency Models in Distributed Systems: CAP, PACELC, and Beyond"}

@@ -19,7 +19,7 @@ The problems were mostly retrieval problems. A query rarely maps cleanly to one 
 | Query handling | One embedding search, as written | The query is planned and rewritten, sometimes into several searches |
 | Retrieval | Single pass, fixed top-k | Iterative: retrieve, inspect, retrieve again |
 | Evidence check | None, or a reranker score | Explicit reflection: is this enough, is it consistent, is it permitted? |
-| Failure mode | Silent — wrong chunks, confident answer | Visible — the loop can stop, clarify, or say it cannot verify |
+| Failure mode | Silent: wrong chunks, confident answer | Visible: the loop can stop, clarify, or say it cannot verify |
 | Cost and latency | Predictable, one search and one generation | Variable, several searches and model calls |
 | Best fit | Simple factual lookup over a stable corpus | Multi-step questions, mixed sources, answers needing citations |
 
@@ -43,11 +43,11 @@ The loop needs a stopping rule: a maximum number of iterations, and a minimum ev
 
 ## Multimodal and index-time retrieval
 
-Most RAG discussions still assume text. Real corpora are full of slides, scanned PDFs, tables, charts, and screenshots — and a text-only system will miss answers that live in a chart.
+Most RAG discussions still assume text. Real corpora are full of slides, scanned PDFs, tables, charts, and screenshots, and a text-only system will miss answers that live in a chart.
 
 Two pieces of work from Bloomberg, presented around EMNLP 2026, attack the problem at different points.
 
-The first is MIDR. The idea is to do visual reasoning once, at index time, instead of on every query. A document page is understood as a visual object when it is indexed, so retrieval can work with that understanding directly. The reported result was 23% better retrieval quality than standard BM25, and performance competitive against ColQwen2.5 on ViDoRe V3. Pay more once, at index time, so every query after that is cheaper and more accurate — a good trade when your corpus changes slowly, a bad one when documents change constantly.
+The first is MIDR. The idea is to do visual reasoning once, at index time, instead of on every query. A document page is understood as a visual object when it is indexed, so retrieval can work with that understanding directly. The reported result was 23% better retrieval quality than standard BM25, and performance competitive against ColQwen2.5 on ViDoRe V3. Pay more once, at index time, so every query after that is cheaper and more accurate. That is a good trade when your corpus changes slowly, and a bad one when documents change constantly.
 
 The second is EvidenT, which separates evidence extraction from answer generation. Instead of asking one model call to find the evidence and write the answer, the system first extracts the evidence that supports an answer, then generates from that evidence. The reported result was 93% groundedness and a 29% improvement in expert-verified citation quality versus standard prompting baselines. Separating the stages makes drift visible, and citations checkable.
 
@@ -77,12 +77,12 @@ This is the build-vs-buy turning point, and I am not presenting it as an endorse
 
 ## Conclusion
 
-Agentic RAG is not a new model. It is a new shape for retrieval: plan, retrieve, reflect, synthesize, and loop until the evidence is good enough or the system says it is not. Research and vendors are pointing the same way — retrieval as an inspectable system, with permissions and grounding built in, not bolted on.
+Agentic RAG is not a new model. It is a new shape for retrieval: plan, retrieve, reflect, synthesize, and loop until the evidence is good enough or the system says it is not. Research and vendors are pointing the same way: retrieval as an inspectable system, with permissions and grounding built in, not bolted on.
 
 That does not mean every team should rebuild everything tomorrow. It means the default has changed: start new systems with the loop, add it where it helps in existing ones, and measure the difference on your own data. Make the evidence visible.
 
 ## Sources and dates
 
-- Microsoft Ignite 2026, Nov 17-20 — Foundry IQ: https://kdcube.tech/news/industry/ai/2026-11-19-news
+- Microsoft Ignite 2026, Nov 17-20, Foundry IQ: https://kdcube.tech/news/industry/ai/2026-11-19-news
 - RAG Reinvented, late Oct 2026: https://www.andrewhansen.au/rag-reinvented-how-agentic-multimodal-retrieval-is-reshaping-enterprise-ai-in-2026/
 - RAG research digest, Nov 22, 2026: https://scipapermill.com/2026/11/22/retrieval-augmented-generation-from-agentic-intelligence-to-enterprise-resilience/

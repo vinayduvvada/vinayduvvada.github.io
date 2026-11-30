@@ -4,7 +4,7 @@
 
 Most agents do not fail because the model is weak. They fail because the system around the model is weak. A demo works because the data is clean, the task is short, and someone is watching. Production is the opposite: the data is messy, the task is long, and nobody is watching until a customer complains.
 
-Two forces explain most production failures: compounding errors and context debt. Neither is solved by a bigger model. Both are solved by engineering discipline — shorter horizons, explicit contracts, and evaluation that looks like production, not like a demo.
+Two forces explain most production failures: compounding errors and context debt. Neither is solved by a bigger model. Both are solved by engineering discipline: shorter horizons, explicit contracts, and evaluation that looks like production, not like a demo.
 
 ## The failure numbers are hard to ignore
 
@@ -25,7 +25,7 @@ An agent is a chain of steps. It reads a request, plans, calls a tool, reads the
 
 - 85% per step over 10 steps: about 20% success (0.85 to the power of 10).
 - 95% per step over 20 steps: about 36% success.
-- 99% per step over 50 steps: fails roughly 40% of the time — success is only about 60%.
+- 99% per step over 50 steps: fails roughly 40% of the time, so success is only about 60%.
 
 A step right 99 times out of 100 sounds excellent. Run it 50 times and you should expect a failure almost half the time. Fifty steps is not unusual once you count planning, tool calls, retries, and checks.
 
@@ -51,7 +51,7 @@ When the guess is wrong, the agent rarely says "I do not know." It produces a co
 | Fails to scale beyond one use case | Each team builds its own prompts, tools, and definitions, so nothing is reusable. | Shared context layer via MCP/API: every agent reads the same definitions and tools. |
 | Adoption stalls | Users cannot see why the agent did what it did, so they stop trusting it. | Audit trail: every action, tool call, and source, recorded and replayable. |
 
-Context debt also explains why an agent that works in one team fails in the next. The first team built shared context informally — in chat, in reviews, in hallway conversations. The second team does not have it, and neither does the agent. If context lives only in people's heads, it cannot scale. It has to live in a system the agent can read.
+Context debt also explains why an agent that works in one team fails in the next. The first team built shared context informally, in chat, in reviews, in hallway conversations. The second team does not have it, and neither does the agent. If context lives only in people's heads, it cannot scale. It has to live in a system the agent can read.
 
 ## What changed in November 2026
 
@@ -75,7 +75,7 @@ Together, these point the same way. The industry is moving from "build an agent"
 
 **Set hard cost ceilings per session and per task.** Agents can loop, retry, and call expensive tools many times. A ceiling is a circuit breaker. When it is hit, the agent stops and escalates.
 
-**Build observability and replayable traces from day one.** Log every step, every tool call, every input and output, and keep the trace so you can replay it. When something goes wrong — and it will — you need to answer: what did the agent see, what did it do, and why did it do it?
+**Build observability and replayable traces from day one.** Log every step, every tool call, every input and output, and keep the trace so you can replay it. When something goes wrong, and it will, you need to answer: what did the agent see, what did it do, and why did it do it?
 
 None of these require a new model. All of them require treating the agent as a production system: contracts, limits, checks, and logs.
 
@@ -83,7 +83,7 @@ None of these require a new model. All of them require treating the agent as a p
 
 Agents do not fail in production because the model is weak. They fail because errors compound across steps, and because the agent is running on a different understanding of your business than your business actually has.
 
-Most proof-of-concept projects never reach production, and most pilots change nothing on the profit-and-loss statement. Even the best models complete only 24% of real-world tasks on the first attempt, according to the APEX-Agents 2026 benchmark. The rest need structure — checkpoints, retries, and human oversight — to succeed.
+Most proof-of-concept projects never reach production, and most pilots change nothing on the profit-and-loss statement. Even the best models complete only 24% of real-world tasks on the first attempt, according to the APEX-Agents 2026 benchmark. The rest need structure to succeed, in the form of checkpoints, retries, and human oversight.
 
 The fix is work, not mystery. Build a governed glossary so terms mean one thing. Build a persistent context layer so facts survive a session. Evaluate on real production data. Share context through MCP or an API. Keep an audit trail so every action can be explained and replayed.
 

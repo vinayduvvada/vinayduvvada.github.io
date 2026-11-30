@@ -18,9 +18,9 @@ The same comparison reports Artificial Analysis Intelligence Index v5 at stated 
 
 | Model | Paid API availability | Context window | Intelligence Index v5 |
 | --- | --- | --- | --- |
-| Gemini 4 Argon | Oct 13 | 1,048,576 tokens | — |
+| Gemini 4 Argon | Oct 13 | 1,048,576 tokens | Not reported |
 | Gemini 4 Carbon | Nov 10 | 1,048,576 tokens | 60 at high |
-| Gemini 4 Hydrogen | Nov 12 | 1,048,576 tokens | — |
+| Gemini 4 Hydrogen | Nov 12 | 1,048,576 tokens | Not reported |
 | Gemini 4 Neon | Nov 18 | 1,048,576 tokens | 60 at high, 61 at xhigh |
 
 Neon also shows why effort must travel with the score. Its weighted time is 8.3 minutes at medium effort, 14.8 minutes at high, and 21.5 minutes at xhigh. Going from medium to xhigh moves the index to 61, while time more than doubles. That does not make xhigh wrong. It makes it a choice: cheap for a hard offline analysis, expensive for an interactive product.
@@ -45,7 +45,7 @@ The LiveBench 2.0 Reasoning result I am using is dated November 6, 2026. Gemini 
 
 Those numbers look like a ranking. They are not, unless you note what changed underneath. LiveBench 2.0 is a different question set from LiveBench 1.0, and it does not feed the BenchLeader Index. A 2.0 score and a 1.0 score are measurements on different sets, not two points on one trend line.
 
-That does not make 2.0 useless. A new set can help when an old set has been seen too often. It does mean you should read the 2.0 numbers together, on the same set and date. The gap from 95.1 to 92.7 percent is 2.4 points. The gap between Astra and Sol is 0.1 points — small enough that it should not decide a product choice alone. It can move with a different prompt, effort level, or sample. If the two are close on your task too, choose on cost, latency, and held-out behaviour, not on a tenth of a point.
+That does not make 2.0 useless. A new set can help when an old set has been seen too often. It does mean you should read the 2.0 numbers together, on the same set and date. The gap from 95.1 to 92.7 percent is 2.4 points. The gap between Astra and Sol is 0.1 points, small enough that it should not decide a product choice alone. It can move with a different prompt, effort level, or sample. If the two are close on your task too, choose on cost, latency, and held-out behaviour, not on a tenth of a point.
 
 ## Visual Cipher Bench: what text benchmarks miss
 
@@ -55,7 +55,7 @@ Many text benchmarks let a model succeed by pattern matching on words. A visual 
 
 A model can score in the 90s on a text set and still solve roughly a quarter of these puzzles. That does not mean the text score was fake. It means it measured something narrower than general reasoning.
 
-If your product involves images, diagrams, or screenshots, a text benchmark will not tell you whether the model can do the job. Test the visual path separately, and accept that the scores will look worse than the text scores you are used to. Worse here is more honest. The benchmark is small — 40 puzzles — so do not over-read a single point. But the direction is clear: do not let a strong text result stand in for visual work.
+If your product involves images, diagrams, or screenshots, a text benchmark will not tell you whether the model can do the job. Test the visual path separately, and accept that the scores will look worse than the text scores you are used to. Worse here is more honest. The benchmark is small, 40 puzzles, so do not over-read a single point. But the direction is clear: do not let a strong text result stand in for visual work.
 
 ## A checklist that actually works
 

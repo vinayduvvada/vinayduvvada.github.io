@@ -1,9 +1,1 @@
-{
-    "id": "microservices-vs-monolith",
-    "title": "Microservices vs. Monolith: Choosing the Right Architecture",
-    "excerpt": "The microservices vs. monolith debate is rarely black and white. This post explores the real tradeoffs, migration strategies, and how to decide what's right for your system.",
-    "date": "May 22, 2025",
-    "readTime": "8 min read",
-    "coverImage": "cover.svg",
-    "tags": ["Architecture", "Microservices", "System Design", "Cloud"]
-}
+{"coverImage":"cover.svg","date":"May 22, 2025","excerpt":"The microservices vs. monolith debate is rarely black and white. This post explores the real tradeoffs, migration strategies, and how to decide what's right for your system.","id":"microservices-vs-monolith","readTime":"8 min read","tags":["Architecture","Microservices","System Design","Cloud"],"title":"Microservices vs. Monolith: Choosing the Right Architecture"}

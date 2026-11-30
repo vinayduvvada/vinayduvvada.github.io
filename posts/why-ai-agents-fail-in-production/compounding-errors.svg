@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="Compounding errors: per-step accuracy versus workflow success">
   <rect width="1000" height="520" fill="#0a0a0a"/>
   <text x="60" y="50" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#e5e5e5">Compounding errors</text>
-  <text x="60" y="82" font-family="Inter, Arial, sans-serif" font-size="18" fill="#8c8c8c">Workflow success falls fast as steps multiply — even at high per-step accuracy</text>
+  <text x="60" y="82" font-family="Inter, Arial, sans-serif" font-size="18" fill="#8c8c8c">Workflow success falls fast as steps multiply, even at high per-step accuracy</text>
   <!-- axes -->
   <line x1="90" y1="430" x2="920" y2="430" stroke="#8c8c8c" stroke-width="2"/>
   <line x1="90" y1="430" x2="90" y2="110" stroke="#8c8c8c" stroke-width="2"/>

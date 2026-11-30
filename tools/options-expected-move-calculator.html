@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Options Expected Move Calculator — Free | Vinay Duvvada</title>
-    <meta name="description" content="Free options expected move calculator. Turn implied volatility into a 1-SD price range, check it against the straddle, and see the odds for your target price. 100% free, private, and runs entirely in your browser — no data leaves your device.">
+    <meta name="description" content="Free options expected move calculator. Turn implied volatility into a 1-SD price range, check it against the straddle, and see the odds for your target price. 100% free, private, and runs entirely in your browser. No data leaves your device.">
     <link rel="canonical" href="https://vinayduvvada.github.io/tools/options-expected-move-calculator.html">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vinay Duvvada">
@@ -81,10 +81,10 @@
                 <p class="planner-eyebrow"><i class="fas fa-chart-line"></i> Free tool &middot; No sign-up &middot; Private by design</p>
                 <h1 class="planner-title">Options Expected Move Calculator</h1>
                 <p class="planner-subtitle">
-                    Options prices already contain a forecast of how far the underlying can move —
-                    the expected move. Enter the price, implied volatility, and days to expiry to see
+                    Options prices already contain a forecast of how far the underlying can move.
+                    That forecast is the expected move. Enter the price, implied volatility, and days to expiry to see
                     the 1-SD range, check it against the at-the-money straddle, and get the odds for
-                    any target price. Everything runs in your browser — nothing is uploaded or stored on a server.
+                    any target price. Everything runs in your browser. Nothing is uploaded or stored on a server.
                 </p>
 
                 <div class="planner-presets" role="group" aria-label="Presets">
@@ -123,7 +123,7 @@
                         <label class="field">
                             <span>Implied volatility <span class="field-hint">% / year</span></span>
                             <input type="number" id="iv" min="0.1" max="300" step="0.1" placeholder="e.g. 30" required>
-                            <small class="field-note">Use the at-the-money IV of the expiry nearest your horizon. No IV handy? The VIX is the S&amp;P 500's 30-day IV — a rough proxy for SPY.</small>
+                            <small class="field-note">Use the at-the-money IV of the expiry nearest your horizon. No IV handy? The VIX is the S&amp;P 500's 30-day IV, a rough proxy for SPY.</small>
                         </label>
                         <label class="field">
                             <span>Days to expiration <span class="field-hint">calendar days</span></span>
@@ -135,13 +135,13 @@
                     <label class="field">
                         <span>At-the-money straddle price <span class="field-hint">$ — optional</span></span>
                         <input type="number" id="straddle" min="0" max="100000" step="0.01" placeholder="e.g. 22.93">
-                        <small class="field-note">Call + put at the strike nearest the current price. Used to cross-check the IV-based move — a straddle is worth about 0.8&times; one standard deviation.</small>
+                        <small class="field-note">Call + put at the strike nearest the current price. Used to cross-check the IV-based move. A straddle is worth about 0.8&times; one standard deviation.</small>
                     </label>
 
                     <label class="field">
                         <span>Target price <span class="field-hint">$ — optional</span></span>
                         <input type="number" id="target" min="0.01" max="1000000" step="0.01" placeholder="e.g. 720">
-                        <small class="field-note">A level you care about — a strike, a support/resistance level, or a profit target. The tool reports the odds of finishing above or below it.</small>
+                        <small class="field-note">A level you care about: a strike, a support/resistance level, or a profit target. The tool reports the odds of finishing above or below it.</small>
                     </label>
 
                     <p class="form-error" id="formError" role="alert" hidden></p>
@@ -152,7 +152,7 @@
                         <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
                         <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
                     </div>
-                    <p class="form-note" id="copyNote" hidden>Link copied — it contains only the numbers above, no personal data.</p>
+                    <p class="form-note" id="copyNote" hidden>Link copied. It contains only the numbers above, no personal data.</p>
                 </form>
 
                 <!-- Results -->
@@ -223,22 +223,22 @@
                 <div class="faq-grid">
                     <div class="faq-item">
                         <h3><i class="fas fa-square-root-variable"></i> The formula</h3>
-                        <p>Expected move = price &times; implied volatility &times; &radic;(days &divide; 365). Implied volatility is quoted per year, so the square-root term rescales it to your horizon. A one-standard-deviation range holds about 68% of outcomes; two standard deviations about 95% — under a normal model.</p>
+                        <p>Expected move = price &times; implied volatility &times; &radic;(days &divide; 365). Implied volatility is quoted per year, so the square-root term rescales it to your horizon. A one-standard-deviation range holds about 68% of outcomes; two standard deviations about 95% under a normal model.</p>
                     </div>
                     <div class="faq-item">
                         <h3><i class="fas fa-lock"></i> Is my data private?</h3>
-                        <p>Yes. All calculations run in your browser with JavaScript. No account, no tracking, no server — your numbers never leave this page. They are saved only in your own browser (localStorage) if you want them remembered, and the share link encodes only the numbers above.</p>
+                        <p>Yes. All calculations run in your browser with JavaScript. No account, no tracking, no server. Your numbers never leave this page. They are saved only in your own browser (localStorage) if you want them remembered, and the share link encodes only the numbers above.</p>
                     </div>
                     <div class="faq-item">
                         <h3><i class="fas fa-triangle-exclamation"></i> What it is not</h3>
-                        <p>This is a priced range, not a forecast or a price target. It says nothing about direction — up and down are equally likely in the model. Real returns have fatter tails than a normal distribution, and earnings, news, and jumps can blow past the range. About one expiry in three lands outside the 1-SD range.</p>
+                        <p>This is a priced range, not a forecast or a price target. It says nothing about direction. Up and down are equally likely in the model. Real returns have fatter tails than a normal distribution, and earnings, news, and jumps can blow past the range. About one expiry in three lands outside the 1-SD range.</p>
                     </div>
                     <div class="faq-item">
                         <h3><i class="fas fa-scale-balanced"></i> Is this financial advice?</h3>
-                        <p>No — this is an educational calculator. It does not tell you what to buy or sell, which strike to pick, or whether a trade is a good idea. Options can lose their full value quickly. Talk to a licensed professional for advice specific to you.</p>
+                        <p>No. This is an educational calculator. It does not tell you what to buy or sell, which strike to pick, or whether a trade is a good idea. Options can lose their full value quickly. Talk to a licensed professional for advice specific to you.</p>
                     </div>
                 </div>
-                <p class="sources-note">Formula and conventions: OptionsMath, "Expected Move Calculator" (https://www.optionsmath.com/expected-move/) and OptionsTrading.org, "Expected Move Explained: Formula, Straddle Method, Examples" (https://www.optionstrading.org/blog/how-to-calculate-expected-move/). Sample data is illustrative: SPY closed at $689.81 on Friday, November 20, 2026; the 30% IV and $22.93 straddle are example values, not live quotes — always use your broker's current IV.</p>
+                <p class="sources-note">Formula and conventions: OptionsMath, "Expected Move Calculator" (https://www.optionsmath.com/expected-move/) and OptionsTrading.org, "Expected Move Explained: Formula, Straddle Method, Examples" (https://www.optionstrading.org/blog/how-to-calculate-expected-move/). Sample data is illustrative: SPY closed at $689.81 on Friday, November 20, 2026; the 30% IV and $22.93 straddle are example values, not live quotes. Always use your broker's current IV.</p>
             </div>
         </section>
     </main>
@@ -248,7 +248,7 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
-                <p>Building, writing, and sharing — one commit at a time.</p>
+                <p>Building, writing, and sharing, one commit at a time.</p>
             </div>
             <div class="footer-nav">
                 <h4>Navigate</h4>

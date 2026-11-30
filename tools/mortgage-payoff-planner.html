@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mortgage Payoff Planner — Free Calculator | Vinay Duvvada</title>
-    <meta name="description" content="Free mortgage payoff planner. See your monthly payment, payoff date, total interest, and how much extra principal saves you. 100% free, private, and runs entirely in your browser — no data leaves your device.">
+    <meta name="description" content="Free mortgage payoff planner. See your monthly payment, payoff date, total interest, and how much extra principal saves you. 100% free, private, and runs entirely in your browser. No data leaves your device.">
     <link rel="canonical" href="https://vinayduvvada.github.io/tools/mortgage-payoff-planner.html">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vinay Duvvada">
@@ -83,7 +83,7 @@
                 <p class="planner-subtitle">
                     Enter your balance, rate, and term. See your monthly payment, payoff date,
                     and exactly how much interest an extra principal payment saves you.
-                    Everything runs in your browser — nothing is uploaded or stored on a server.
+                    Everything runs in your browser. Nothing is uploaded or stored on a server.
                 </p>
 
                 <div class="planner-presets" role="group" aria-label="Presets">
@@ -148,7 +148,7 @@
                             <label class="field"><span>Periodic cap <span class="field-hint">% per adjustment</span></span><input type="number" id="periodicCap" min="0" max="10" step="0.01" value="1"></label>
                             <label class="field"><span>Lifetime cap <span class="field-hint">% over initial rate</span></span><input type="number" id="lifetimeCap" min="0" max="15" step="0.01" value="5"></label>
                         </div>
-                        <small class="field-note">After the fixed phase, rate = index + margin, capped as above. The index is held constant in this projection — it does not forecast future index moves. Payment is re-calculated over the remaining term at each adjustment.</small>
+                        <small class="field-note">After the fixed phase, rate = index + margin, capped as above. The index is held constant in this projection. It does not forecast future index moves. Payment is re-calculated over the remaining term at each adjustment.</small>
                     </div>
 
                     <label class="field">
@@ -174,7 +174,7 @@
                         <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate</button>
                         <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
                     </div>
-                    <p class="form-note" id="copyNote" hidden>Link copied — it contains only the numbers above, no personal data.</p>
+                    <p class="form-note" id="copyNote" hidden>Link copied. It contains only the numbers above, no personal data.</p>
                 </form>
 
                 <!-- Results -->
@@ -226,7 +226,7 @@
                         <div class="planner-card chart-card">
                             <h3><i class="fas fa-money-bill-wave"></i> Monthly payment over time</h3>
                             <canvas id="paymentChart" width="640" height="260" aria-label="Chart of monthly payment over time"></canvas>
-                            <p class="chart-legend">Flat for a fixed loan — steps up or down at each ARM adjustment.</p>
+                            <p class="chart-legend">Flat for a fixed loan. It steps up or down at each ARM adjustment.</p>
                         </div>
                         <div class="planner-card chart-card">
                             <h3><i class="fas fa-coins"></i> Cumulative interest over time</h3>
@@ -263,7 +263,7 @@
                 <div class="faq-grid">
                     <div class="faq-item">
                         <h3><i class="fas fa-lock"></i> Is my data private?</h3>
-                        <p>Yes. All calculations run in your browser with JavaScript. No account, no tracking, no server — your numbers never leave this page. They are saved only in your own browser (localStorage) if you want them remembered.</p>
+                        <p>Yes. All calculations run in your browser with JavaScript. No account, no tracking, no server. Your numbers never leave this page. They are saved only in your own browser (localStorage) if you want them remembered.</p>
                     </div>
                     <div class="faq-item">
                         <h3><i class="fas fa-coins"></i> What does the payment include?</h3>
@@ -271,11 +271,11 @@
                     </div>
                     <div class="faq-item">
                         <h3><i class="fas fa-percent"></i> What assumptions does it make?</h3>
-                        <p>Fixed: a fixed rate, monthly payments, and extra payments applied directly to principal. ARM: the rate is fixed for the phase you enter, then index + margin, capped as above, with the payment re-calculated over the remaining term at each adjustment. The index is held constant — the real index will move. If your lender applies extra payments differently, check your loan statement.</p>
+                        <p>Fixed: a fixed rate, monthly payments, and extra payments applied directly to principal. ARM: the rate is fixed for the phase you enter, then index + margin, capped as above, with the payment re-calculated over the remaining term at each adjustment. The index is held constant. The real index will move. If your lender applies extra payments differently, check your loan statement.</p>
                     </div>
                     <div class="faq-item">
                         <h3><i class="fas fa-scale-balanced"></i> Is this financial advice?</h3>
-                        <p>No — this is an educational calculator. Paying a mortgage early is a personal decision that depends on your other debts, emergency fund, and goals. Talk to a licensed professional for advice specific to you.</p>
+                        <p>No. This is an educational calculator. Paying a mortgage early is a personal decision that depends on your other debts, emergency fund, and goals. Talk to a licensed professional for advice specific to you.</p>
                     </div>
                 </div>
             </div>
@@ -287,7 +287,7 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
-                <p>Building, writing, and sharing — one commit at a time.</p>
+                <p>Building, writing, and sharing, one commit at a time.</p>
             </div>
             <div class="footer-nav">
                 <h4>Navigate</h4>

@@ -1,9 +1,1 @@
-{
-    "id": "event-driven-architecture-patterns",
-    "title": "Event-Driven Architecture Patterns in Modern Cloud Systems",
-    "excerpt": "A deep dive into event-driven architecture patterns — from pub/sub and event sourcing to CQRS — and how they power scalable, decoupled distributed systems.",
-    "date": "July 10, 2025",
-    "readTime": "9 min read",
-    "coverImage": "cover.svg",
-    "tags": ["Architecture", "Distributed Systems", "Event-Driven", "Cloud"]
-}
+{"coverImage":"cover.svg","date":"July 10, 2025","excerpt":"A deep dive into event-driven architecture patterns, from pub/sub and event sourcing to CQRS, and how they power scalable, decoupled distributed systems.","id":"event-driven-architecture-patterns","readTime":"9 min read","tags":["Architecture","Distributed Systems","Event-Driven","Cloud"],"title":"Event-Driven Architecture Patterns in Modern Cloud Systems"}

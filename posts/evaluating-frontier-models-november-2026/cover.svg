@@ -5,7 +5,7 @@
   <text x="80" y="120" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#e50914" letter-spacing="3">AI / LLM / EVALUATION</text>
   <text x="80" y="200" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#e5e5e5">Evaluating Frontier</text>
   <text x="80" y="280" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#e5e5e5">Models</text>
-  <text x="80" y="340" font-family="Inter, Arial, sans-serif" font-size="30" fill="#8c8c8c">Benchmarks, effort, and cost — together</text>
+  <text x="80" y="340" font-family="Inter, Arial, sans-serif" font-size="30" fill="#8c8c8c">Benchmarks, effort, and cost together</text>
   <g>
     <rect x="80" y="430" width="120" height="120" fill="#1a1a1a" stroke="#2a2a2a"/>
     <rect x="80" y="490" width="120" height="60" fill="#e50914"/>
