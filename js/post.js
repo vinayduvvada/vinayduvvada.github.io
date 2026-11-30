@@ -31,6 +31,16 @@ async function loadPost() {
 
         const markdown = await contentRes.text();
 
+        const coverFile = (metadata.coverImage || 'cover.svg').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        let fixedMarkdown = markdown.replace(
+            new RegExp(`!\\[[^\\]]*\\]\\((?:\\./)?${coverFile}\\)\\s*\\n?`, 'g'),
+            ''
+        );
+        fixedMarkdown = fixedMarkdown.replace(
+            /!\[([^\]]*)\]\((?!https?:\/\/|\/|data:)(?:\.\/)?([^)\s]+)\)/g,
+            `![$1](./posts/${postId}/$2)`
+        );
+
 
         document.title = `${metadata.title} — Vinay Duvvada`;
 
@@ -46,7 +56,7 @@ async function loadPost() {
 
         const hasMarked = typeof window !== 'undefined' && window.marked && typeof window.marked.parse === 'function';
 
-        const contentHtml = hasMarked ? window.marked.parse(markdown) : `<pre>${escapeHtml(markdown)}</pre>`;
+        const contentHtml = hasMarked ? window.marked.parse(fixedMarkdown) : `<pre>${escapeHtml(fixedMarkdown)}</pre>`;
 
         postContainer.innerHTML = `
             <a href="blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
