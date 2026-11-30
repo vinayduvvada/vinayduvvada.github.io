@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-label="One tool call, three new paths: Skills load on demand, Tasks turn slow jobs into polled handles, Elicitation pauses to ask, and File Uploads moves bytes out of band">
+  <rect width="1000" height="580" fill="#0a0a0a"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e50914"/></marker></defs>
+  <text x="50" y="55" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#e5e5e5">One tool call, three new paths</text>
+  <!-- Left box -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="40" y="215" width="180" height="120" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+    <text x="130" y="265" font-size="24" font-weight="700" fill="#e5e5e5">Claude calls</text>
+    <text x="130" y="298" font-size="24" font-weight="700" fill="#e5e5e5">a tool</text>
+  </g>
+  <!-- Branch boxes -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="300" y="80" width="660" height="110" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="330" y="122" font-size="24" font-weight="700" fill="#e5e5e5">1. Skills &#8212; load on demand</text>
+    <text x="330" y="156" font-size="17" fill="#8c8c8c">Server ships SKILL.md with its tools; the skill loads only when needed</text>
+    <rect x="300" y="220" width="660" height="110" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="330" y="262" font-size="24" font-weight="700" fill="#e5e5e5">2. Tasks &#8212; slow job becomes a handle</text>
+    <text x="330" y="296" font-size="17" fill="#8c8c8c">Server returns a taskId; the client polls tasks/get until it is done</text>
+    <rect x="300" y="360" width="660" height="110" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="330" y="402" font-size="24" font-weight="700" fill="#e5e5e5">3. Elicitation &#8212; pause and ask</text>
+    <text x="330" y="436" font-size="17" fill="#8c8c8c">Form or URL prompt; the client retries the call with the answers</text>
+  </g>
+  <!-- Arrows -->
+  <g stroke="#e50914" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M 220 250 L 260 135 L 298 135"/>
+    <line x1="220" y1="275" x2="298" y2="275"/>
+    <path d="M 220 300 L 260 415 L 298 415"/>
+  </g>
+  <!-- Bottom note -->
+  <rect x="40" y="500" width="920" height="50" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+  <text x="70" y="532" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#8c8c8c">File Uploads (experimental): bytes travel out of band, not through the context window.</text>
+</svg>
