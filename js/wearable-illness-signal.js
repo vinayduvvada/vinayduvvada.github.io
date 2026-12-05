@@ -258,8 +258,16 @@
 
     function prep(canvas) {
         var dpr = window.devicePixelRatio || 1;
-        var w = Number(canvas.getAttribute('width'));
-        var h = Number(canvas.getAttribute('height'));
+        /* Remember the base size once. Assigning canvas.width rewrites the
+           width attribute, so reading it again on the next draw would
+           multiply the drawing space by dpr every redraw (on a Retina
+           screen the chart zoomed 2x per click). */
+        if (!canvas.dataset.baseW) {
+            canvas.dataset.baseW = canvas.getAttribute('width');
+            canvas.dataset.baseH = canvas.getAttribute('height');
+        }
+        var w = Number(canvas.dataset.baseW);
+        var h = Number(canvas.dataset.baseH);
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         canvas.style.width = '100%';
@@ -555,7 +563,7 @@
             pct(bud.threshold) + '. At that setting the model flags ' + bud.flaggedPerMonth.toFixed(0) +
             ' days a month and ' + bud.falsePerMonth.toFixed(0) +
             ' of them are false alarms, with precision at ' + pct(bud.precision) +
-            '. That is the trade a real product has to make out loud: a fortnight of noise to catch most of the real episodes.';
+            '. That is the trade a real product has to make out loud: two weeks of noise to catch most of the real episodes.';
 
         drawLoss(r.model.losses);
         drawCalib(r.bins);

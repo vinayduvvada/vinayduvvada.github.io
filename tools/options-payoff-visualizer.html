@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options Payoff Visualizer — Free | Vinay Duvvada</title>
+    <meta name="description" content="Free options payoff visualizer. See the profit and loss diagram for a long call, long put, short call, short put, bull call spread, or bear put spread, with breakeven, max profit, max loss, and a P/L table. Free and private, it runs entirely in your browser. No data leaves your device.">
+    <link rel="canonical" href="https://vinayduvvada.github.io/tools/options-payoff-visualizer.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Vinay Duvvada">
+    <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinay Duvvada">
+    <meta property="og:title" content="Options Payoff Visualizer — Free">
+    <meta property="og:description" content="Draw the payoff diagram for any single-leg option or vertical spread: breakeven, max profit, max loss, and P/L at every price. Free, private, no sign-up.">
+    <meta property="og:url" content="https://vinayduvvada.github.io/tools/options-payoff-visualizer.html">
+    <meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Options Payoff Visualizer — Free">
+    <meta name="twitter:description" content="Draw the payoff diagram for any single-leg option or vertical spread: breakeven, max profit, max loss, and P/L at every price. Free, private, no sign-up.">
+    <meta name="twitter:image" content="https://vinayduvvada.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vinayduvvada.github.io/#person",
+          "name": "Vinay Duvvada",
+          "url": "https://vinayduvvada.github.io/",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 12+ years of experience designing, developing, and scaling enterprise applications across e-commerce, ticketing, automobile, insurance, and cloud domains. Currently at ServiceNow, previously at Microsoft.",
+          "knowsAbout": ["Distributed Systems", "Microservices", "Event-Driven Architecture", "AI", "Machine Learning", "Java", "Python", "JavaScript", "Chrome Extensions"],
+          "sameAs": [
+            "https://github.com/vinayduvvada",
+            "https://linkedin.com/in/vinayduvvada",
+            "https://vinayduvvada.github.io/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vinayduvvada.github.io/#website",
+          "url": "https://vinayduvvada.github.io/",
+          "name": "Vinay Duvvada",
+          "author": { "@id": "https://vinayduvvada.github.io/#person" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/options-payoff-visualizer.css">
+</head>
+<body>
+    <!-- Header — same as index.html, with Tools added -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html" class="active">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="planner-page">
+        <section class="section planner-hero">
+            <div class="section-container">
+                <p class="planner-eyebrow"><i class="fas fa-chart-line"></i> Free tool &middot; No sign-up &middot; Runs in your browser</p>
+                <h1 class="planner-title">Options Payoff Visualizer</h1>
+                <p class="planner-subtitle">
+                    Before you put on an options trade, draw it. Pick a strategy, enter the strike
+                    and premium, and see exactly what you make or lose at every price at expiry:
+                    the payoff diagram, breakeven, max profit, and max loss. Everything runs in
+                    your browser. Nothing is uploaded or stored on a server.
+                </p>
+
+                <div class="planner-presets" role="group" aria-label="Presets">
+                    <button type="button" class="preset-btn" data-preset="long-call">
+                        <i class="fas fa-star"></i> Sample: SPY long call &middot; $700 strike &middot; $12.50
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="long-put">
+                        <i class="fas fa-arrow-trend-down"></i> QQQ long put &middot; $600 strike
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="bull-spread">
+                        <i class="fas fa-layer-group"></i> Bull call spread &middot; 690 / 710
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section planner-main">
+            <div class="section-container planner-grid">
+
+                <!-- Inputs -->
+                <form class="planner-card planner-form" id="calcForm" novalidate>
+                    <h2><i class="fas fa-sliders"></i> Your trade</h2>
+
+                    <label class="field">
+                        <span>Strategy</span>
+                        <select id="strategy">
+                            <option value="long-call" selected>Long Call: buy a call</option>
+                            <option value="long-put">Long Put: buy a put</option>
+                            <option value="short-call">Short Call: sell a call</option>
+                            <option value="short-put">Short Put: sell a put</option>
+                            <option value="bull-call-spread">Bull Call Spread: buy low call, sell high call</option>
+                            <option value="bear-put-spread">Bear Put Spread: buy high put, sell low put</option>
+                        </select>
+                        <small class="field-note">Single-leg positions use one strike and premium. Spreads use two: the second strike must be higher than the first.</small>
+                    </label>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Ticker <span class="field-hint">(optional, just a label)</span></span>
+                            <input type="text" id="ticker" maxlength="10" placeholder="e.g. SPY" autocomplete="off">
+                        </label>
+                        <label class="field">
+                            <span>Current price <span class="field-hint">$</span></span>
+                            <input type="number" id="price" min="0.01" max="1000000" step="0.01" placeholder="e.g. 689.81" required>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Contracts <span class="field-hint">× 100 shares each</span></span>
+                            <input type="number" id="contracts" min="1" max="1000" step="1" value="1" required>
+                        </label>
+                        <label class="field">
+                            <span id="labelStrike1">Strike</span>
+                            <input type="number" id="strike1" min="0.01" max="1000000" step="0.01" placeholder="e.g. 700" required>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span id="labelPremium1">Premium paid (per share)</span>
+                        <input type="number" id="premium1" min="0" max="100000" step="0.01" placeholder="e.g. 12.50" required>
+                        <small class="field-note">The premium per share from your broker's option chain. One contract controls 100 shares, so a $12.50 premium costs $1,250 per contract.</small>
+                    </label>
+
+                    <div id="leg2Group" hidden>
+                        <div class="field-row">
+                            <label class="field">
+                                <span id="labelStrike2">Second strike</span>
+                                <input type="number" id="strike2" min="0.01" max="1000000" step="0.01" placeholder="e.g. 710">
+                            </label>
+                            <label class="field">
+                                <span id="labelPremium2">Premium received (per share)</span>
+                                <input type="number" id="premium2" min="0" max="100000" step="0.01" placeholder="e.g. 6.00">
+                            </label>
+                        </div>
+                    </div>
+
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate</button>
+                        <button type="button" class="btn btn-outline" id="sampleBtn"><i class="fas fa-flask"></i> Try sample data</button>
+                        <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+                        <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
+                    </div>
+                    <p class="form-note" id="copyNote" hidden>Link copied. It contains only the numbers above, no personal data.</p>
+                </form>
+
+                <!-- Results -->
+                <div class="planner-results" aria-live="polite">
+                    <div class="result-cards">
+                        <div class="result-card result-card--primary">
+                            <span class="result-label">Max profit</span>
+                            <strong class="result-value" id="resultMaxProfit">—</strong>
+                            <span class="result-sub" id="resultMaxProfitSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Max loss</span>
+                            <strong class="result-value" id="resultMaxLoss">—</strong>
+                            <span class="result-sub" id="resultMaxLossSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Breakeven at expiry</span>
+                            <strong class="result-value" id="resultBreakeven">—</strong>
+                            <span class="result-sub" id="resultBreakevenSub">—</span>
+                        </div>
+                        <div class="result-card result-card--save">
+                            <span class="result-label">P/L at current price</span>
+                            <strong class="result-value" id="resultNow">—</strong>
+                            <span class="result-sub" id="resultNowSub">—</span>
+                        </div>
+                    </div>
+
+                    <div class="planner-card arm-box" id="netBox" hidden>
+                        <h3><i class="fas fa-scale-balanced"></i> Net debit / credit</h3>
+                        <p id="netText"></p>
+                    </div>
+
+                    <div class="planner-card chart-card">
+                        <h3><i class="fas fa-chart-area"></i> Payoff diagram: profit and loss at expiry</h3>
+                        <canvas id="payoffChart" width="640" height="260" aria-label="Payoff diagram: profit or loss per share at expiry across underlying prices, with breakeven markers and the current price"></canvas>
+                        <p class="chart-legend"><span class="legend-profit"></span> Profit zone &nbsp; <span class="legend-loss"></span> Loss zone &nbsp; <span class="legend-gold"></span> Breakeven &nbsp; <span class="legend-now"></span> Current price</p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-table"></i> P/L at every price</h3>
+                            <div class="schedule-controls">
+                                <button type="button" class="btn btn-outline btn-small" id="exportCsvBtn"><i class="fas fa-download"></i> Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr><th>Price at expiry</th><th>P/L per share</th><th>P/L total</th></tr>
+                                </thead>
+                                <tbody id="scenarioBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">This is the payoff at expiry only. Before expiry the position is worth more than its intrinsic value, because time value is still in the price. The diagram is the floor at expiration, not the value tomorrow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt planner-faq">
+            <div class="section-container">
+                <h2 class="section-title">How it works</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-square-root-variable"></i> The formulas</h3>
+                        <p>Payoff at expiry is exact arithmetic, not a model. Long call: max(price − strike, 0) − premium. Long put: max(strike − price, 0) − premium. Short positions flip the sign. A spread is just the two legs added together. Multiply by 100 shares per contract.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-lock"></i> Is my data private?</h3>
+                        <p>Yes. All calculations run in your browser with JavaScript. No account, no tracking, no server. Your numbers never leave this page. They stay in your own browser (localStorage), and only if you want them remembered. The share link holds only the numbers above.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-bullseye"></i> How do I read the diagram?</h3>
+                        <p>The line bends at each strike: that is an option coming into the money. Where it crosses zero is a breakeven. A flat stretch means every leg is exhausted and the P/L cannot change further. That flat line is what a defined-risk spread looks like. A line that keeps sloping off the right edge is unlimited risk or reward.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-triangle-exclamation"></i> Is this financial advice?</h3>
+                        <p>No. This is an educational calculator. It shows what a position is worth at expiry for each possible price; it says nothing about which price will actually happen, and it ignores commissions and early exercise. Options can lose their full value quickly. Talk to a licensed professional for advice specific to you.</p>
+                    </div>
+                </div>
+                <p class="sources-note">Formulas and conventions: QuantVPS, "Option Payoff Diagrams Explained: P&amp;L at Expiration" (https://www.quantvps.com/blog/option-payoff-diagrams-explained) and CalculatorManager, "Options Calculator — Profit, Break-Even &amp; Greeks" (https://calculatormanager.com/calculators/options-calculator/). Sample data is illustrative: SPY closed at $689.81 on Friday, November 20, 2026; the $700 strike and $12.50 premium are example values, not live quotes. Always use your broker's current chain. Pairs with the <a href="options-expected-move-calculator.html">Options Expected Move Calculator</a>, which turns implied volatility into the price range the market expects.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer — same as index.html, with Tools added -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
+                <p>Building, writing, and sharing — one commit at a time.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigate</h4>
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/options-payoff-visualizer.js"></script>
+</body>
+</html>
