@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wearable Illness Signal — Free Simulation | Vinay Duvvada</title>
+    <meta name="description" content="A free browser simulation of a wrist-wearable illness signal. Move resting heart rate, HRV, breathing rate, sleep temperature and sleep debt, and watch a logistic regression probability, its calibration and its false alarm rate change. Mock data only.">
+    <link rel="canonical" href="https://vinayduvvada.github.io/tools/wearable-illness-signal.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Vinay Duvvada">
+    <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinay Duvvada">
+    <meta property="og:title" content="Wearable Illness Signal — Free Simulation">
+    <meta property="og:description" content="Can a watch tell you you're getting sick? Move five wrist signals and watch the probability, the calibration and the false alarm rate. Mock data, runs in your browser.">
+    <meta property="og:url" content="https://vinayduvvada.github.io/tools/wearable-illness-signal.html">
+    <meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wearable Illness Signal — Free Simulation">
+    <meta name="twitter:description" content="Can a watch tell you you're getting sick? Move five wrist signals and watch the probability, the calibration and the false alarm rate.">
+    <meta name="twitter:image" content="https://vinayduvvada.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vinayduvvada.github.io/#person",
+          "name": "Vinay Duvvada",
+          "url": "https://vinayduvvada.github.io/",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 12+ years of experience designing, developing, and scaling enterprise applications across e-commerce, ticketing, automobile, insurance, and cloud domains. Currently at ServiceNow, previously at Microsoft.",
+          "knowsAbout": ["Distributed Systems", "Microservices", "Event-Driven Architecture", "AI", "Machine Learning", "Java", "Python", "JavaScript", "Chrome Extensions"],
+          "sameAs": [
+            "https://github.com/vinayduvvada",
+            "https://linkedin.com/in/vinayduvvada",
+            "https://vinayduvvada.github.io/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vinayduvvada.github.io/#website",
+          "url": "https://vinayduvvada.github.io/",
+          "name": "Vinay Duvvada",
+          "author": { "@id": "https://vinayduvvada.github.io/#person" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/wearable-illness-signal.css">
+</head>
+<body>
+    <!-- Header — same as index.html, with Tools added -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html" class="active">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="sig-page">
+        <section class="section sig-hero">
+            <div class="section-container">
+                <p class="sig-eyebrow"><i class="fas fa-heart-pulse"></i> Free tool &middot; Mock data &middot; Runs in your browser</p>
+                <h1 class="sig-title">Can a watch tell you you're getting sick?</h1>
+                <p class="sig-subtitle">
+                    I wanted to know whether the idea survives contact with the numbers before writing any watch app code,
+                    so I built the pipeline here first. Thirty made-up people, ten days each, five signals off the wrist.
+                    Move the sliders and the probability moves with them. <strong>No real person's data is involved and nothing here is a diagnosis.</strong>
+                </p>
+                <p class="sig-banner">
+                    <i class="fas fa-dice"></i>
+                    <span>Every number on this page comes from a fixed seed, so the page looks the same on every load. Reload and you get the same cohort.</span>
+                </p>
+            </div>
+        </section>
+
+        <section class="section sig-main">
+            <div class="section-container sig-grid">
+
+                <!-- Inputs -->
+                <form class="sig-card sig-form" id="signalForm" novalidate>
+                    <h2><i class="fas fa-sliders"></i> One night, one person</h2>
+                    <p class="sig-card-sub">Each slider is a deviation from that person's own 60-day baseline, in standard deviations. Zero means a normal night for them.</p>
+
+                    <label class="sig-slider">
+                        <span class="sig-slider-head"><span>Resting heart rate</span><output id="outRhr">+0.3&sigma;</output></span>
+                        <input type="range" id="rhr" min="-2" max="4" step="0.1" value="0.3">
+                        <small class="sig-slider-note">Measured at rest, mostly overnight. Rises a day or two before symptoms show up.</small>
+                    </label>
+
+                    <label class="sig-slider">
+                        <span class="sig-slider-head"><span>HRV (SDNN)</span><output id="outHrv">-0.2&sigma;</output></span>
+                        <input type="range" id="hrv" min="-4" max="2" step="0.1" value="-0.2">
+                        <small class="sig-slider-note">Lower is worse here, which is why the weight comes out negative.</small>
+                    </label>
+
+                    <label class="sig-slider">
+                        <span class="sig-slider-head"><span>Breathing rate in sleep</span><output id="outResp">+0.2&sigma;</output></span>
+                        <input type="range" id="resp" min="-2" max="4" step="0.1" value="0.2">
+                        <small class="sig-slider-note">Apple reports this per night. A quiet, underrated signal.</small>
+                    </label>
+
+                    <label class="sig-slider">
+                        <span class="sig-slider-head"><span>Wrist temperature in sleep</span><output id="outTemp">+0.3&sigma;</output></span>
+                        <input type="range" id="temp" min="-2" max="3" step="0.1" value="0.3">
+                        <small class="sig-slider-note">A drift from baseline, not a thermometer reading. It only samples while you sleep.</small>
+                    </label>
+
+                    <label class="sig-slider">
+                        <span class="sig-slider-head"><span>Sleep debt</span><output id="outDebt">0.5 h</output></span>
+                        <input type="range" id="debt" min="0" max="4" step="0.1" value="0.5">
+                        <small class="sig-slider-note">Hours short of the person's usual sleep over the last three nights.</small>
+                    </label>
+
+                    <div class="sig-actions">
+                        <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+                        <button type="button" class="btn btn-outline" id="badNightBtn"><i class="fas fa-moon"></i> Load a rough night</button>
+                    </div>
+                </form>
+
+                <!-- Live readout -->
+                <div class="sig-results" aria-live="polite">
+                    <div class="sig-card">
+                        <h2><i class="fas fa-gauge-high"></i> Tonight's estimate</h2>
+                        <p class="sig-card-sub">The model was fitted on 240 subject-days and never saw the 60 days it is scored on.</p>
+                        <div class="sig-readout">
+                            <div class="sig-gauge-wrap">
+                                <canvas class="sig-gauge" id="gaugeChart" width="400" height="240" aria-label="Probability gauge"></canvas>
+                                <div class="sig-gauge-value" id="gaugeValue">0%</div>
+                                <span class="sig-gauge-label" id="gaugeLabel" data-band="low">Low</span>
+                            </div>
+                            <div class="sig-readout-text">
+                                <p id="readoutText"></p>
+                                <span class="sig-interval" id="intervalText"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sig-card">
+                        <h3><i class="fas fa-chart-simple"></i> What is pushing the number</h3>
+                        <p class="sig-card-sub">Each bar is one weight times one input, in log-odds. Bars to the right raise the estimate, bars to the left pull it down. They add up to the score before the sigmoid.</p>
+                        <canvas class="sig-chart" id="contribChart" width="640" height="240" aria-label="Contribution of each signal to the log-odds score"></canvas>
+                        <p class="sig-legend"><span class="sig-swatch sig-swatch--up"></span> raises the estimate &nbsp; <span class="sig-swatch sig-swatch--down"></span> lowers it</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-container">
+                <h2 class="section-title">What the cohort says</h2>
+                <p style="color: var(--text-muted); margin: 1rem 0 2rem; max-width: 640px; line-height: 1.75;">
+                    These four numbers come from the held-out days only. I split by subject, not at random, because a random split lets the same person's nights sit on both sides and inflates the score by ten points or more.
+                </p>
+                <div class="sig-stats">
+                    <div class="sig-stat sig-stat--primary">
+                        <span class="sig-stat-label">Base rate</span>
+                        <strong class="sig-stat-value" id="statBase">—</strong>
+                        <span class="sig-stat-sub" id="statBaseSub">—</span>
+                    </div>
+                    <div class="sig-stat">
+                        <span class="sig-stat-label">AUROC</span>
+                        <strong class="sig-stat-value" id="statAuroc">—</strong>
+                        <span class="sig-stat-sub">Ranking quality, 0.5 is a coin flip</span>
+                    </div>
+                    <div class="sig-stat">
+                        <span class="sig-stat-label">AUPRC</span>
+                        <strong class="sig-stat-value" id="statAuprc">—</strong>
+                        <span class="sig-stat-sub">The one that matters at a low base rate</span>
+                    </div>
+                    <div class="sig-stat">
+                        <span class="sig-stat-label">Brier score</span>
+                        <strong class="sig-stat-value" id="statBrier">—</strong>
+                        <span class="sig-stat-sub">Lower is better, 0.25 is guessing 50/50</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="section-container">
+                <h2 class="section-title">How the number gets built</h2>
+                <p style="color: var(--text-muted); margin: 1rem 0 2rem; max-width: 640px; line-height: 1.75;">
+                    Four steps, in the order I actually built them. Each one is a place where a demo can quietly lie to you, so each one gets its own check.
+                </p>
+                <div class="sig-steps">
+                    <div class="sig-step">
+                        <span class="sig-step-num">1</span>
+                        <h3>Start from the base rate</h3>
+                        <p id="stepBaseText"></p>
+                        <p>Any model that ignores this is really just predicting "probably fine" and getting away with it.</p>
+                    </div>
+                    <div class="sig-step">
+                        <span class="sig-step-num">2</span>
+                        <h3>Fit the weights</h3>
+                        <p>Gradient descent on the log-loss, 600 passes, one weight per signal plus an intercept. The curve below is the training loss, and it flattens out rather than hitting zero, which is what you want to see.</p>
+                        <canvas class="sig-chart" id="lossChart" width="640" height="200" aria-label="Training loss falling over 600 gradient descent iterations"></canvas>
+                        <p id="stepWeightsText"></p>
+                    </div>
+                    <div class="sig-step">
+                        <span class="sig-step-num">3</span>
+                        <h3>Check the calibration</h3>
+                        <p>A probability of 0.3 has to mean 30%. The dots below are held-out days grouped into bins; the diagonal is perfect calibration. Dots above the line mean the model is under-confident in that bin.</p>
+                        <canvas class="sig-chart" id="calibChart" width="640" height="240" aria-label="Reliability diagram comparing predicted probability with observed frequency"></canvas>
+                        <p id="stepCalibText"></p>
+                    </div>
+                    <div class="sig-step">
+                        <span class="sig-step-num">4</span>
+                        <h3>Count the bad days</h3>
+                        <p>A single night is a weak question. "How many rough days in the next ten" is the one a person actually asks, so the same rate goes through a Poisson count model.</p>
+                        <canvas class="sig-chart" id="poissonChart" width="640" height="220" aria-label="Poisson distribution of the number of rough days in a ten day window"></canvas>
+                        <p id="stepPoissonText"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-container">
+                <h2 class="section-title">The number nobody publishes</h2>
+                <div class="sig-card" style="max-width: 760px;">
+                    <h3><i class="fas fa-bell"></i> False alarms at 90% recall</h3>
+                    <p class="sig-card-sub">Recall is easy to brag about. The cost of it is the alert budget, so here it is on the held-out days.</p>
+                    <p id="budgetText" style="color: var(--text); line-height: 1.8; margin-bottom: 0;"></p>
+                </div>
+                <p class="sig-note">
+                    Built as a companion to Stanford's <a href="https://pai.stanford.edu" target="_blank" rel="noopener">Probability for AI</a> course, which is where the calibration habit came from. The generator, the fit and every chart run in your browser with plain JavaScript. No account, no tracking, no server, and no data leaves the page.
+                </p>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="section-container">
+                <h2 class="section-title">Questions I get about this</h2>
+                <div class="sig-faq">
+                    <div class="sig-faq-item">
+                        <h3><i class="fas fa-temperature-half"></i> Does the watch take your temperature?</h3>
+                        <p>No. It samples wrist temperature during sleep and reports the drift from your own baseline. There is no absolute core temperature in the data, and nothing is sampled during the day, which is when a fever would actually spike. That is the single most common thing wrong with this pitch.</p>
+                    </div>
+                    <div class="sig-faq-item">
+                        <h3><i class="fas fa-database"></i> Where does the data come from?</h3>
+                        <p>Nowhere. It is generated in the page from a seeded random number generator, with a hidden stressor the model never sees. That hidden term is deliberate: it holds the score near 0.8 instead of the 0.99 you get when labels are drawn from the same weights the model is fitting.</p>
+                    </div>
+                    <div class="sig-faq-item">
+                        <h3><i class="fas fa-flask"></i> Why logistic regression and not a neural network?</h3>
+                        <p>Five features and a few hundred rows. A network would fit this and tell you nothing. Logistic regression gives you a weight per signal you can read out loud, and at this sample size that readability is worth more than a point of AUROC.</p>
+                    </div>
+                    <div class="sig-faq-item">
+                        <h3><i class="fas fa-triangle-exclamation"></i> Can I use this on myself?</h3>
+                        <p>Not yet, and not from this page. It is a simulation with invented people. The real version needs a year of your own confirmed episodes before the weights mean anything, and it stays a wellness signal rather than a diagnosis. If you feel unwell, see a doctor, not a chart.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer — same as index.html, with Tools added -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
+                <p>Building, writing, and sharing, one commit at a time.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigate</h4>
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">AI Disclosure: Blog images on this site are AI-generated, and blog text is formatted with AI assistance. Blog ideas are inspired by the latest technology news and blogs.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/wearable-illness-signal.js"></script>
+</body>
+</html>

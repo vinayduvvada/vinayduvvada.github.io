@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Will I get sick tomorrow?</title>
+<meta name="description" content="A step-by-step simulation of a wearable fever and illness predictor: prior, logistic regression, gradient descent, calibration, Poisson, and a live predictor." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <header class="hero">
+    <div class="eyebrow">Simulation · wearable physiology · not a medical device</div>
+    <h1>Will I get <em>sick</em> tomorrow?</h1>
+    <p class="lede">
+      A wrist wearable cannot take your temperature. It can watch your resting heart rate drift up,
+      your HRV fall, your wrist temperature rise above your own baseline, and your breathing rate climb
+      during sleep. This page walks that evidence into a probability, one step at a time.
+      You cannot skip ahead: each step asks you to try something before the next one opens.
+    </p>
+    <div class="hero-stats">
+      <span class="chip"><b id="chipN">300</b> simulated subject-days</span>
+      <span class="chip"><b id="chipTest">60</b> locked away for a final test</span>
+      <span class="chip"><b id="chipPrev">—</b> base rate</span>
+      <span class="chip">seeded generator · no real people</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <nav class="rail" id="rail">
+      <div class="rail-title">Pipeline</div>
+      <button class="rail-item open active" data-step="0"><span class="num">1</span><span class="label">Start from a prior</span></button>
+      <button class="rail-item" data-step="1"><span class="num">2</span><span class="label">Evidence moves it</span></button>
+      <button class="rail-item" data-step="2"><span class="num">3</span><span class="label">Climb the likelihood hill</span></button>
+      <button class="rail-item" data-step="3"><span class="num">4</span><span class="label">Add factors, check calibration</span></button>
+      <button class="rail-item" data-step="4"><span class="num">5</span><span class="label">Count bad days with Poisson</span></button>
+      <button class="rail-item" data-step="5"><span class="num">6</span><span class="label">Live predictor</span></button>
+    </nav>
+
+    <main>
+
+      <!-- ============ STEP 1 ============ -->
+      <section class="step on" id="step0">
+        <div class="step-head">
+          <div class="step-kicker">Step 1 of 6</div>
+          <h2>Start from a prior</h2>
+          <p>
+            Before any sensor reading, what is the chance that a given day is an illness-onset day?
+            That is just the base rate in the data. Everything later is a correction to this number.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">The whole dataset</span>
+            <span class="card-note" id="dotNote">300 subject-days</span>
+          </div>
+          <div class="canvas-wrap"><canvas id="dotCanvas"></canvas></div>
+          <div class="legend">
+            <span><i class="swatch" style="background:#35d0ba"></i>no illness onset</span>
+            <span><i class="swatch" style="background:#ff5f5f"></i>illness onset within 24h</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Base rate</span>
+            <span class="card-note">P(sick) with no evidence</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">
+            <div class="big-num" id="priorNum">—</div>
+            <div style="flex:1;min-width:180px">
+              <div class="prob-bar"><i id="priorBar" style="width:0%"></i></div>
+              <div class="card-note" id="priorFrac" style="margin-top:8px">—</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" id="revealPrior">Reveal the base rate</button>
+          </div>
+        </div>
+
+        <div class="gate" id="gate0">
+          <div class="msg" id="gate0msg">Locked: reveal the base rate to continue.</div>
+          <button class="btn primary" id="next0" disabled>Next: evidence →</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 2 ============ -->
+      <section class="step" id="step1">
+        <div class="step-head">
+          <div class="step-kicker">Step 2 of 6</div>
+          <h2>Watch evidence move it</h2>
+          <p>
+            One feature first: how far your resting heart rate sits above your own 60-day baseline,
+            in standard deviations. A logistic regression turns that number into a probability with a
+            single weight. Drag the weight and watch the curve tilt.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">P(illness) vs resting-HR deviation</span>
+            <span class="card-note" id="wNote">w = 0.00</span>
+          </div>
+          <div class="canvas-wrap"><canvas id="sigCanvas"></canvas></div>
+          <div class="legend">
+            <span><i class="swatch" style="background:#35d0ba"></i>no onset</span>
+            <span><i class="swatch" style="background:#ff5f5f"></i>onset</span>
+            <span><i class="swatch" style="background:#5b9dff"></i>model curve</span>
+          </div>
+          <div class="controls">
+            <div class="field" style="flex:1;min-width:220px">
+              <label for="wSlider">Weight on resting HR <span class="val" id="wVal">0.00</span></label>
+              <input type="range" id="wSlider" min="-0.5" max="3" step="0.02" value="0" />
+            </div>
+            <button class="btn" id="snapBtn">Snap to best fit</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k">Probe patient</div><div class="v" id="probeZ">+2.2σ</div></div>
+            <div class="stat"><div class="k">Their probability</div><div class="v teal" id="probeP">—</div></div>
+            <div class="stat"><div class="k">Log-likelihood</div><div class="v" id="probeLL">—</div></div>
+          </div>
+        </div>
+
+        <div class="gate" id="gate1">
+          <div class="msg" id="gate1msg">Locked: find the weight that fits the data best.</div>
+          <button class="btn primary" id="next1" disabled>Next: fit all weights →</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 3 ============ -->
+      <section class="step" id="step2">
+        <div class="step-head">
+          <div class="step-kicker">Step 3 of 6</div>
+          <h2>Climb the likelihood hill</h2>
+          <p>
+            With five features there is no closed form, so we climb: take the gradient of the
+            log-likelihood, step downhill on the loss, repeat. Watch the loss fall and the weights settle.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Training loss per iteration</span>
+            <span class="card-note" id="gdNote">not started</span>
+          </div>
+          <div class="canvas-wrap"><canvas id="lossCanvas"></canvas></div>
+          <div class="controls">
+            <button class="btn primary" id="runGd">Run gradient descent</button>
+            <button class="btn ghost" id="resetGd">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Learned weights</span>
+            <span class="card-note">log-odds per standard deviation</span>
+          </div>
+          <table class="wtable" id="wtable">
+            <thead><tr><th>Feature</th><th style="text-align:right">Weight</th><th style="text-align:right">True</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="gate" id="gate2">
+          <div class="msg" id="gate2msg">Locked: run the fit to continue.</div>
+          <button class="btn primary" id="next2" disabled>Next: calibration →</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 4 ============ -->
+      <section class="step" id="step3">
+        <div class="step-head">
+          <div class="step-kicker">Step 4 of 6</div>
+          <h2>Add factors, check calibration</h2>
+          <p>
+            A model that ranks well can still lie about its numbers. Calibration asks: of all the days
+            it called 30%, were 30% actually illness days? Toggle features and watch both accuracy and
+            honesty move.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Features in the model</span>
+            <span class="card-note" id="featNote">5 of 5</span>
+          </div>
+          <div class="toggles" id="featToggles"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Reliability curve</span>
+              <span class="card-note">held-out set</span>
+            </div>
+            <div class="canvas-wrap"><canvas id="calCanvas"></canvas></div>
+            <div class="legend">
+              <span><i class="swatch" style="background:#35d0ba"></i>observed</span>
+              <span><i class="swatch" style="background:#2a3a4f"></i>perfect</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Held-out metrics</span>
+              <span class="card-note" id="metricNote">locked</span>
+            </div>
+            <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:0">
+              <div class="stat"><div class="k">AUROC</div><div class="v teal" id="mAuroc">—</div></div>
+              <div class="stat"><div class="k">AUPRC</div><div class="v" id="mAuprc">—</div></div>
+              <div class="stat"><div class="k">Brier</div><div class="v" id="mBrier">—</div></div>
+              <div class="stat"><div class="k">Events / test</div><div class="v" id="mEvents">—</div></div>
+            </div>
+            <div class="controls">
+              <button class="btn primary" id="evalBtn">Evaluate on held-out set</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">
+          <b>Why AUPRC matters more than AUROC here.</b> At a base rate near 15%, a model can score a
+          flattering AUROC while almost every alert it raises is wrong. Precision-recall is the honest view.
+        </p>
+
+        <div class="gate" id="gate3">
+          <div class="msg" id="gate3msg">Locked: evaluate the model on the held-out set.</div>
+          <button class="btn primary" id="next3" disabled>Next: bad days →</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 5 ============ -->
+      <section class="step" id="step4">
+        <div class="step-head">
+          <div class="step-kicker">Step 5 of 6</div>
+          <h2>Count bad days with Poisson</h2>
+          <p>
+            Per-day probability is not what a user asks. They ask how many rough days a month to expect.
+            If episodes arrive independently at rate λ, the count follows a Poisson distribution.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Episodes per 30 days</span>
+            <span class="card-note" id="lamNote">λ = 2.2</span>
+          </div>
+          <div class="canvas-wrap"><canvas id="poisCanvas"></canvas></div>
+          <div class="controls">
+            <div class="field" style="flex:1;min-width:220px">
+              <label for="lamSlider">Rate λ (episodes / month) <span class="val" id="lamVal">2.2</span></label>
+              <input type="range" id="lamSlider" min="0.2" max="6" step="0.1" value="2.2" />
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k">P(≥1 episode)</div><div class="v teal" id="p1">—</div></div>
+            <div class="stat"><div class="k">P(≥3 episodes)</div><div class="v amber" id="p3">—</div></div>
+            <div class="stat"><div class="k">Most likely count</div><div class="v" id="pmode">—</div></div>
+            <div class="stat"><div class="k">Implied per-day</div><div class="v" id="pday">—</div></div>
+          </div>
+        </div>
+
+        <div class="gate" id="gate4">
+          <div class="msg" id="gate4msg">Locked: change the rate to see the distribution move.</div>
+          <button class="btn primary" id="next4" disabled>Next: live predictor →</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 6 ============ -->
+      <section class="step" id="step5">
+        <div class="step-head">
+          <div class="step-kicker">Step 6 of 6</div>
+          <h2>Live predictor</h2>
+          <p>
+            The full pipeline on one night. Move the sliders to describe a night's readings and watch the
+            probability, the calibrated interval, and each feature's contribution.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Tonight's readings</span>
+              <span class="card-note">deviations from personal baseline</span>
+            </div>
+            <div id="liveFields" style="display:flex;flex-direction:column;gap:16px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Prediction</span>
+              <span class="card-note" id="riskNote">—</span>
+            </div>
+            <div class="canvas-wrap"><canvas id="gaugeCanvas"></canvas></div>
+            <div class="stats" style="grid-template-columns:1fr 1fr">
+              <div class="stat"><div class="k">Probability</div><div class="v teal" id="liveP">—</div></div>
+              <div class="stat"><div class="k">80% interval</div><div class="v" id="liveCI" style="font-size:15px">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Why this number</span>
+            <span class="card-note">weight × deviation, in log-odds</span>
+          </div>
+          <div id="contribs"></div>
+        </div>
+
+        <p class="note">
+          <b>Wellness framing, not diagnosis.</b> This output says "elevated physiological strain —
+          consider resting and monitoring". It does not diagnose fever, and a real product must not
+          claim to without becoming a regulated medical device.<br /><br />
+          <b>The interval is wide on purpose.</b> It is a split-conformal band from held-out residuals,
+          and a weak model earns a wide band. That width is the honest cost of 240 training days, and it
+          is the number more labelled events would shrink.
+        </p>
+
+        <div class="gate" id="gate5">
+          <div class="msg" id="gate5msg">You have walked the whole pipeline.</div>
+          <button class="btn primary" id="restart">Start over</button>
+        </div>
+      </section>
+
+      <footer class="method">
+        <b>Methodology note.</b> The 300 subject-days are simulated by a seeded generator
+        (mulberry32, seed 20261202) from illustrative weights: resting HR 0.9, wrist temperature 1.2,
+        HRV drop 0.75, respiratory rate 0.55, sleep debt 0.30, intercept −2.6, plus an unobserved
+        stressor of unit scale that the wearable never sees. Labels are drawn from that logistic model,
+        so the recoverable signal is known by construction and the ceiling is deliberate. 240 days train
+        the model and 60 are held out. Nothing here is real physiology, and every metric on 60 held-out
+        days is noisy by design.<br /><br />
+        <b>What is real.</b> The pipeline shape is: personal-baseline z-scores → logistic regression →
+        calibration → count model. A shipped product would add subject-wise and time-wise splits,
+        conformal intervals, and a symptom diary to supply the labels this simulation invents.
+      </footer>
+
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
