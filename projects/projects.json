@@ -65,7 +65,7 @@
         "tags": ["Chrome Extension", "Manifest V3", "JavaScript", "Kanban", "Productivity"],
         "github": "https://github.com/vinayduvvada/browser_kanban",
         "githubRepo": "vinayduvvada/browser_kanban",
-        "chromeWebStore": "https://chrome.google.com/webstore/search/browser%20kanban",
+        "chromeWebStore": "https://chromewebstore.google.com/detail/browser-kanban-%E2%80%93-visual-t/achgbkoodbkbbmjlmmhcmcnbnbokkepm",
         "imagesPath": "screenshots",
         "readmePath": "README.md",
         "features": [
