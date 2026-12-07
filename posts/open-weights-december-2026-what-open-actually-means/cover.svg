@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Open Weights, December 2026: What open actually means">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <circle cx="1050" cy="90" r="220" fill="#e50914" opacity="0.12"/>
+  <rect x="60" y="60" width="72" height="10" rx="5" fill="#e50914"/>
+  <text x="60" y="150" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="800" fill="#e5e5e5">Open Weights</text>
+  <text x="60" y="215" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#8c8c8c">What &#8216;open&#8217; actually means</text>
+  <text x="60" y="260" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#8c8c8c">Ergo &#183; Prelude 9B &#183; M4 &#183; Molmo 3 &#183; Qwen4 &#183; December 2026</text>
+  <!-- Five releases -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="60" y="330" width="196" height="90" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+    <text x="158" y="368" font-size="22" font-weight="700" fill="#e5e5e5">Ergo</text>
+    <text x="158" y="396" font-size="18" fill="#8c8c8c">Dec 1</text>
+    <rect x="281" y="330" width="196" height="90" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="379" y="368" font-size="22" font-weight="700" fill="#e5e5e5">Prelude 9B</text>
+    <text x="379" y="396" font-size="18" fill="#8c8c8c">Dec 2</text>
+    <rect x="502" y="330" width="196" height="90" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="600" y="368" font-size="22" font-weight="700" fill="#e5e5e5">M4</text>
+    <text x="600" y="396" font-size="18" fill="#8c8c8c">Dec 3</text>
+    <rect x="723" y="330" width="196" height="90" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="821" y="368" font-size="22" font-weight="700" fill="#e5e5e5">Molmo 3</text>
+    <text x="821" y="396" font-size="18" fill="#8c8c8c">Dec 3</text>
+    <rect x="944" y="330" width="196" height="90" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+    <text x="1042" y="368" font-size="22" font-weight="700" fill="#e5e5e5">Qwen4</text>
+    <text x="1042" y="396" font-size="18" fill="#8c8c8c">Dec 4</text>
+  </g>
+  <g stroke="#e50914" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e50914"/></marker></defs>
+    <line x1="256" y1="375" x2="279" y2="375"/>
+    <line x1="477" y1="375" x2="500" y2="375"/>
+    <line x1="698" y1="375" x2="721" y2="375"/>
+    <line x1="919" y1="375" x2="942" y2="375"/>
+  </g>
+  <text x="60" y="500" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#8c8c8c">vinayduvvada.github.io</text>
+  <text x="60" y="540" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#8c8c8c">December 7, 2026</text>
+</svg>
