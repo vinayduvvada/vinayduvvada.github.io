@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retry Budget Planner: Backoff and Jitter Calculator, Free | Vinay Duvvada</title>
+    <meta name="description" content="Free retry budget planner. Set a base delay, multiplier, cap, attempts, and jitter strategy (full, equal, decorrelated, or none) and see the expected, p95, and worst-case total wait, the chance of success, a delay chart, and ready-to-paste Java, Python, or JavaScript. Runs entirely in your browser.">
+    <link rel="canonical" href="https://vinayduvvada.github.io/tools/retry-budget-planner.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Vinay Duvvada">
+    <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinay Duvvada">
+    <meta property="og:title" content="Retry Budget Planner: Backoff and Jitter Calculator, Free">
+    <meta property="og:description" content="How long will your retries actually take? Expected, p95, and worst-case wait for full, equal, decorrelated, or no jitter, plus generated code. Free, private, no sign-up.">
+    <meta property="og:url" content="https://vinayduvvada.github.io/tools/retry-budget-planner.html">
+    <meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Retry Budget Planner: Backoff and Jitter Calculator, Free">
+    <meta name="twitter:description" content="How long will your retries actually take? Expected, p95, and worst-case wait for full, equal, decorrelated, or no jitter, plus generated code. Free, private, no sign-up.">
+    <meta name="twitter:image" content="https://vinayduvvada.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vinayduvvada.github.io/#person",
+          "name": "Vinay Duvvada",
+          "url": "https://vinayduvvada.github.io/",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 12+ years of experience designing, developing, and scaling enterprise applications across e-commerce, ticketing, automobile, insurance, and cloud domains. Currently at ServiceNow, previously at Microsoft.",
+          "knowsAbout": ["Distributed Systems", "Microservices", "Event-Driven Architecture", "AI", "Machine Learning", "Java", "Python", "JavaScript", "Chrome Extensions"],
+          "sameAs": [
+            "https://github.com/vinayduvvada",
+            "https://linkedin.com/in/vinayduvvada",
+            "https://vinayduvvada.github.io/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vinayduvvada.github.io/#website",
+          "url": "https://vinayduvvada.github.io/",
+          "name": "Vinay Duvvada",
+          "author": { "@id": "https://vinayduvvada.github.io/#person" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/retry-budget-planner.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html" class="active">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="planner-page">
+        <section class="section planner-hero">
+            <div class="section-container">
+                <p class="planner-eyebrow"><i class="fas fa-rotate"></i> Free tool &middot; No sign-up &middot; Runs in your browser</p>
+                <h1 class="planner-title">Retry Budget Planner</h1>
+                <p class="planner-subtitle">
+                    A retry policy is a time budget, whether you planned it or not. Set the base
+                    delay, multiplier, cap, and attempts, pick a jitter strategy, and see the
+                    expected, p95, and worst-case total wait before you ship it, along with the
+                    chance that one attempt succeeds and code you can paste. Everything runs in
+                    your browser. Nothing is uploaded or stored on a server.
+                </p>
+
+                <div class="planner-presets" role="group" aria-label="Presets">
+                    <button type="button" class="preset-btn" data-preset="api">
+                        <i class="fas fa-bolt"></i> Sample: API client, 5 attempts, full jitter
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="job">
+                        <i class="fas fa-gears"></i> Background job, 8 attempts, decorrelated
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="webhook">
+                        <i class="fas fa-webhook"></i> Webhook delivery, slow and patient
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section planner-main">
+            <div class="section-container planner-grid">
+
+                <form class="planner-card planner-form" id="calcForm" novalidate>
+                    <h2><i class="fas fa-sliders"></i> Your retry policy</h2>
+
+                    <label class="field">
+                        <span>Jitter strategy</span>
+                        <select id="jitter">
+                            <option value="full" selected>Full jitter: random from 0 to the ceiling</option>
+                            <option value="equal">Equal jitter: keep half, randomize half</option>
+                            <option value="decorrelated">Decorrelated jitter: grow from the last sleep</option>
+                            <option value="none">No jitter: exact exponential delays</option>
+                        </select>
+                        <small class="field-note">The three jitter formulas are the ones from Marc Brooker's AWS Architecture Blog post. Full jitter is the usual default.</small>
+                    </label>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Base delay <span class="field-hint">ms</span></span>
+                            <input type="number" id="baseDelay" min="1" max="3600000" step="1" placeholder="e.g. 200" required>
+                        </label>
+                        <label class="field">
+                            <span>Multiplier</span>
+                            <input type="number" id="multiplier" min="1" max="10" step="0.1" placeholder="e.g. 2" required>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Delay cap <span class="field-hint">ms</span></span>
+                            <input type="number" id="capDelay" min="1" max="86400000" step="1" placeholder="e.g. 5000" required>
+                        </label>
+                        <label class="field">
+                            <span>Max attempts <span class="field-hint">incl. first try</span></span>
+                            <input type="number" id="attempts" min="2" max="20" step="1" placeholder="e.g. 5" required>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Time per attempt <span class="field-hint">ms, optional</span></span>
+                            <input type="number" id="attemptMs" min="0" max="3600000" step="1" placeholder="e.g. 300">
+                            <small class="field-note">How long one call itself takes, or its timeout. Counted in the elapsed times.</small>
+                        </label>
+                        <label class="field">
+                            <span>Total budget <span class="field-hint">seconds, optional</span></span>
+                            <input type="number" id="budgetSec" min="0.1" max="86400" step="0.1" placeholder="e.g. 5">
+                            <small class="field-note">Your deadline for the whole operation. The verdict checks the policy against it.</small>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span>Failure chance per attempt <span class="field-hint">%, optional</span></span>
+                        <input type="number" id="failPct" min="0" max="100" step="1" placeholder="e.g. 30">
+                        <small class="field-note">Used only for the success odds and the expected number of calls. Leave blank to skip both.</small>
+                    </label>
+
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate</button>
+                        <button type="button" class="btn btn-outline" id="sampleBtn"><i class="fas fa-flask"></i> Try sample data</button>
+                        <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+                        <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
+                    </div>
+                    <p class="form-note" id="copyNote" hidden>Link copied. It contains only the settings above, no personal data.</p>
+                </form>
+
+                <div class="planner-results" aria-live="polite">
+                    <div class="result-cards">
+                        <div class="result-card result-card--primary">
+                            <span class="result-label">Expected total wait</span>
+                            <strong class="result-value" id="resultExpected">—</strong>
+                            <span class="result-sub" id="resultExpectedSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">p95 total wait</span>
+                            <strong class="result-value" id="resultP95">—</strong>
+                            <span class="result-sub" id="resultP95Sub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Worst-case total wait</span>
+                            <strong class="result-value" id="resultWorst">—</strong>
+                            <span class="result-sub" id="resultWorstSub">—</span>
+                        </div>
+                        <div class="result-card result-card--save">
+                            <span class="result-label">At least one success</span>
+                            <strong class="result-value" id="resultSuccess">—</strong>
+                            <span class="result-sub" id="resultSuccessSub">—</span>
+                        </div>
+                    </div>
+
+                    <div class="planner-card arm-box" id="verdictBox" hidden>
+                        <h3><i class="fas fa-scale-balanced"></i> Does it fit?</h3>
+                        <p id="verdictText"></p>
+                    </div>
+
+                    <div class="planner-card chart-card">
+                        <h3><i class="fas fa-chart-column"></i> Delay before each retry: range and expected value</h3>
+                        <canvas id="delayChart" width="640" height="260" aria-label="Bar chart of the minimum to maximum delay before each retry, with a marker for the expected delay"></canvas>
+                        <p class="chart-legend"><span class="legend-loss"></span> Possible range (min to max) &nbsp; <span class="legend-gold"></span> Expected delay</p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-table"></i> Retry by retry</h3>
+                            <div class="schedule-controls">
+                                <button type="button" class="btn btn-outline btn-small" id="exportCsvBtn"><i class="fas fa-download"></i> Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr><th>Retry</th><th>Ceiling</th><th>Min delay</th><th>Expected</th><th>Max delay</th><th>Elapsed, expected</th><th>Elapsed, worst</th></tr>
+                                </thead>
+                                <tbody id="scenarioBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">Elapsed times count the time per attempt plus the waits before it, and assume every earlier attempt failed. Expected values for decorrelated jitter come from the simulation, since each sleep depends on the one before it.</p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-code"></i> Paste-ready code</h3>
+                            <div class="schedule-controls">
+                                <label class="code-lang"><span class="field-hint">Language</span>
+                                    <select id="codeLang">
+                                        <option value="java" selected>Java</option>
+                                        <option value="python">Python</option>
+                                        <option value="javascript">JavaScript</option>
+                                    </select>
+                                </label>
+                                <button type="button" class="btn btn-outline btn-small" id="copyCodeBtn"><i class="fas fa-copy"></i> Copy code</button>
+                            </div>
+                        </div>
+                        <pre class="code-block" id="codeBlock" tabindex="0"></pre>
+                        <p class="form-note" id="copyCodeNote" hidden>Code copied.</p>
+                        <p class="table-note">The snippet is a delay function, not a full retry loop. Wrap it with your own retryable-error check, and only retry operations that are safe to repeat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tool-story">
+            <div class="section-container">
+                <h2 class="section-title">When you would use this</h2>
+                <p>Your checkout calls a payment API. Most days it answers in 200 milliseconds. One evening it starts timing out, and your code retries five times with a fixed two-second pause. Now every checkout takes ten seconds to fail, your threads pile up, and when the payment service comes back, thousands of clients retry in the same instant and knock it over again.</p>
+                <p>This is the page you open before that evening. Put in your base delay, multiplier, cap, and attempts, and see what the policy actually costs: the typical wait, the bad-case wait, and the chance one attempt gets through. Pick a jitter strategy, copy the code, and ship a retry policy you chose on purpose instead of one you inherited from a tutorial.</p>
+            </div>
+        </section>
+
+        <section class="section section-alt planner-faq">
+            <div class="section-container">
+                <h2 class="section-title">How it works</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-square-root-variable"></i> The formulas</h3>
+                        <p>The ceiling before retry n is min(cap, base &times; multiplier<sup>n</sup>), with n starting at 0. Full jitter sleeps a random value from 0 to that ceiling. Equal jitter keeps half the ceiling and randomizes the other half. Decorrelated jitter sleeps min(cap, random(base, 3 &times; previous sleep)). No jitter sleeps exactly the ceiling, every time, for every client.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-people-group"></i> Why jitter at all?</h3>
+                        <p>When a service blips, every client fails at the same moment. With fixed backoff they all come back at the same moment too, in waves. Jitter spreads those retries out, so the recovering service sees a trickle instead of a second outage. The delay you give up is small; the load you avoid is not.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-dice"></i> Where do p95 and expected come from?</h3>
+                        <p>Expected delays are exact averages for full, equal, and no jitter. The p95 and the decorrelated numbers come from 4,000 simulated runs of the policy with a fixed random seed, so the same settings always give the same answer on this page. Your production numbers will vary around them.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-triangle-exclamation"></i> What this tool does not decide</h3>
+                        <p>Whether a failure is worth retrying. Retry timeouts, connection resets, 429, and 5xx responses. Do not retry a 400 or 401, and do not retry a write that is not idempotent unless it carries an idempotency key. Honor a Retry-After header when the server sends one: it knows more than your formula does.</p>
+                    </div>
+                </div>
+                <p class="sources-note">Formulas and guidance: Marc Brooker, "Exponential Backoff and Jitter", AWS Architecture Blog, first published March 2015, updated May 2023 (<a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/</a>); AWS Well-Architected Framework, "REL05-BP03 Control and limit retry calls" (<a href="https://docs.aws.amazon.com/wellarchitected/2022-03-31/framework/rel_mitigate_interaction_failure_limit_retries.html">https://docs.aws.amazon.com/wellarchitected/2022-03-31/framework/rel_mitigate_interaction_failure_limit_retries.html</a>); Google Cloud, "Retry strategy" (<a href="https://cloud.google.com/vertex-ai/generative-ai/docs/retry-strategy">https://cloud.google.com/vertex-ai/generative-ai/docs/retry-strategy</a>). The presets are illustrative starting points, not recommendations for your service. Measure your own attempt times and failure rates.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
+                <p>Building, writing, and sharing — one commit at a time.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigate</h4>
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/retry-budget-planner.js"></script>
+</body>
+</html>

@@ -74,7 +74,7 @@ The most interesting number of the week is not a benchmark score. It is a cost. 
 
 **Price the API against self-hosting honestly.** Bedrock at $1 per million input tokens may be cheaper than self-hosting a trillion-parameter checkpoint once GPU rental, engineering time, and power are counted. At very large volumes, self-hosting may win.
 
-## Conclusion
+## What to build on
 
 The first week of December 2026 did not settle what open means. It showed that the word now covers at least four different practices, from a full training pipeline to an API with a promise. M4 is the biggest model of the week and the least open. Prelude 9B is the smallest and the most open. The contest is about who actually delivers what they promised, and whether what they delivered fits the way you want to build.
 
