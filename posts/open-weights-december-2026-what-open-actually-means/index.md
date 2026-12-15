@@ -1,6 +1,6 @@
-# Open Weights, December 2026: What 'Open' Actually Means
+# Open Weights: What 'Open' Actually Means
 
-![Open Weights, December 2026: What 'Open' Actually Means](./cover.svg)
+![Open Weights: What 'Open' Actually Means](./cover.svg)
 
 Between December 1 and December 4, 2026, five open-weight models shipped: Amazon Ergo on December 1, OpenEuroLLM Prelude 9B on December 2, MiniMax M4 and Ai2 Molmo 3 on December 3, and Alibaba Qwen4-35B-A3B on December 4.
 

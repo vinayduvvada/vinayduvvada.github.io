@@ -1,0 +1,14 @@
+{
+  "id": "code-review-bottleneck-coding-agents",
+  "title": "Agents Write Faster. Review Decides What Ships.",
+  "excerpt": "Coding agents raised pull requests 35.7% at 655 firms, while resolved work rose 13.7% and time to merge rose 56.1%. The extra code is waiting in review, and green tests are not clearing it.",
+  "date": "December 14, 2026",
+  "readTime": "8 min read",
+  "coverImage": "cover.svg",
+  "tags": [
+    "AI",
+    "Coding Agents",
+    "Code Review",
+    "Software Engineering"
+  ]
+}

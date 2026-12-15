@@ -20,6 +20,7 @@
   <url><loc>https://vinayduvvada.github.io/project.html?id=browser_kanban</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/project.html?id=tab-stack</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- Blog posts — newest first -->
+  <url><loc>https://vinayduvvada.github.io/post.html?id=code-review-bottleneck-coding-agents</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=open-weights-december-2026-what-open-actually-means</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=agentic-rag-from-vector-search-to-agentic-retrieval</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=evaluating-frontier-models-november-2026</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Where the extra code goes">
+<rect width="1200" height="560" fill="#0a0a0a"/>
+<text x="60" y="70" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#e5e5e5">Where the extra code goes</text>
+<text x="60" y="105" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#8c8c8c">Change 12 months after coding agent adoption, 655 firms (Chen and Stratton, Nov 19, 2026)</text>
+<text x="60" y="184" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#e5e5e5">Pull requests opened</text>
+<rect x="470" y="160" width="392" height="34" rx="6" fill="#e5e5e5"/>
+<text x="877" y="184" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#e5e5e5">+35.7%</text>
+<text x="60" y="266" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#e5e5e5">Issues resolved</text>
+<rect x="470" y="242" width="150" height="34" rx="6" fill="#8c8c8c"/>
+<text x="635" y="266" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#e5e5e5">+13.7%</text>
+<text x="60" y="348" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#e5e5e5">Time, review request to merge</text>
+<rect x="470" y="324" width="617" height="34" rx="6" fill="#e50914"/>
+<text x="1102" y="348" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#e5e5e5">+56.1%</text>
+<text x="60" y="430" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#e5e5e5">Review comments per PR</text>
+<rect x="470" y="406" width="424" height="34" rx="6" fill="#e50914"/>
+<text x="909" y="430" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#e5e5e5">+38.6%</text>
+<text x="60" y="520" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#8c8c8c">Output rose by a third. Finished work rose by much less. The gap is waiting in review.</text>
+</svg>
