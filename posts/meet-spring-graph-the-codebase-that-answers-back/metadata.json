@@ -1,0 +1,14 @@
+{
+  "id": "meet-spring-graph-the-codebase-that-answers-back",
+  "title": "Meet spring-graph, the Codebase That Answers Back",
+  "excerpt": "Production is down, one endpoint is erroring, and nobody remembers what it touches. spring-graph parses your Spring Boot codebase into a local graph, so tracing an endpoint to its table takes seconds, with no guessing.",
+  "date": "December 15, 2026",
+  "readTime": "6 min read",
+  "coverImage": "cover.svg",
+  "tags": [
+    "Spring Boot",
+    "Open Source",
+    "MCP",
+    "Developer Tools"
+  ]
+}

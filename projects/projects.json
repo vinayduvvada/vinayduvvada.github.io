@@ -1,5 +1,73 @@
 [
     {
+        "id": "spring-graph",
+        "title": "spring-graph",
+        "tagline": "A deterministic, local-only knowledge graph for Spring Boot codebases.",
+        "description": "Point it at a Spring Boot repo and ask questions like \"which endpoints touch the orders table?\" or \"is this endpoint public?\" and get answers with the exact call chain behind them. No LLM calls, no network at runtime, no vector store. The graph is built by parsing your code and stored in a local SQLite file. Install with <code>pipx install spring-graph</code> from <a href=\"https://pypi.org/project/spring-graph/\" target=\"_blank\" rel=\"noopener\">PyPI</a>. Version 0.1.1 is live under the Apache-2.0 license and picked up about 121 downloads in its first week.",
+        "icon": "fas fa-diagram-project",
+        "featured": true,
+        "tags": ["Spring Boot", "Python", "CLI", "MCP", "Apache-2.0"],
+        "github": "https://github.com/vinayduvvada/spring-graph",
+        "githubRepo": "vinayduvvada/spring-graph",
+        "pypi": "https://pypi.org/project/spring-graph/",
+        "imagesPath": "screenshots",
+        "readmePath": "README.md",
+        "features": [
+            {
+                "icon": "fas fa-route",
+                "title": "Endpoints and Traces",
+                "description": "Every controller endpoint with its HTTP method and full path, traced through services and repositories to the entities and tables it touches. Ask in plain language with <code>spring-graph ask</code>, or use the structured commands."
+            },
+            {
+                "icon": "fas fa-shield-halved",
+                "title": "Security Rules",
+                "description": "SecurityFilterChain rules and method security, matched to the endpoints they guard, with profile branch labels like <code>[prod only]</code> and <code>[not prod]</code>. \"Is this endpoint public?\" stops being a debate."
+            },
+            {
+                "icon": "fas fa-cubes",
+                "title": "Beans and Entities",
+                "description": "Beans, injection points, entities with their table and column mappings, and entity relationships. Unresolved references are recorded as unresolved, never guessed."
+            },
+            {
+                "icon": "fas fa-database",
+                "title": "Migrations and Config",
+                "description": "Flyway SQL and Liquibase changelogs in version order, plus application config across profiles. Secret values are stored redacted."
+            },
+            {
+                "icon": "fas fa-robot",
+                "title": "MCP Server for Agents",
+                "description": "Ten MCP tools over stdio, so Claude Code, Cursor, Codex, or Gemini CLI can query endpoints, traces, beans, entities, security rules, and migrations directly instead of re-reading files every session."
+            },
+            {
+                "icon": "fas fa-graduation-cap",
+                "title": "Agent Skill Included",
+                "description": "<code>spring-graph install</code> copies the skill into your coding agents and prints the MCP setup. The skill teaches the workflow: scan first, then query."
+            }
+        ],
+        "sections": [
+            {
+                "heading": "When You Would Use This",
+                "content": "The page comes in at 2 a.m. One endpoint is throwing errors in production, and the first question on the call is simple: what does this endpoint actually touch? Nobody can answer from memory. The controller is easy to find, but which service it calls, whether that service writes to the orders table, and which security rule guards the endpoint are all murky. The engineer who built it left last year, so the incident call turns into a search party.<br><br>spring-graph is the answer you prepare before that night. Scan the repo once, and the trace is a command, not a search party: endpoint, controller, service, repository, entity, table, plus the rule that guards it. Your coding agent can ask the same questions through the built-in MCP server, so it answers from facts instead of guessing a table name during an incident."
+            },
+            {
+                "heading": "Install",
+                "content": "<code>pipx install spring-graph</code>, then <code>cd your-spring-boot-app</code>, <code>spring-graph scan .</code>, and <code>spring-graph ask \"which endpoints touch table orders\"</code>. Scan once, then ask as much as you like. The graph lives in <code>.springgraph/springgraph.db</code> inside your repo, and nothing leaves your machine. Get it from <a href=\"https://pypi.org/project/spring-graph/\" target=\"_blank\" rel=\"noopener\">PyPI</a> or read the source on <a href=\"https://github.com/vinayduvvada/spring-graph\" target=\"_blank\" rel=\"noopener\">GitHub</a>."
+            },
+            {
+                "heading": "What It Looks Like",
+                "content": "Real output from scanning the small synthetic demo app that ships with the repo:<pre style=\"background: var(--card-bg, #111); border: 1px solid rgba(128,128,128,0.35); border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto;\"><code>$ spring-graph scan tests/fixtures/demo-app\nScanned 15 files.\nNodes: 91, edges: 54\nEndpoints: 5, entities: 4, tables: 4, beans: 3\nSecurity rules: 3, migrations: 1\n\n$ spring-graph trace GET /api/orders\nGET /api/orders -&gt; OrderController.listOrders -&gt; OrderService.findAll\n  -&gt; OrderRepository.findAll -&gt; OrderRepository -&gt; Order -&gt; table orders\nTables: orders\n\n$ spring-graph ask \"which endpoints touch table orders\"\n4 endpoint(s) touch table orders: GET /api/orders, POST /api/orders,\n  GET /api/orders/search, GET /api/orders/{id}.\n\n$ spring-graph security\n* /** -&gt; authenticated\n  GET /api/orders\n  GET /api/orders/search\n  GET /api/orders/{id}\n* /api/public/** -&gt; permitAll (public)\n  GET /api/public/info\nPOST /api/orders/** -&gt; hasRole('ADMIN')\n  POST /api/orders</code></pre>Security rules that live inside a profile check record the branch condition, so a prod/dev split shows as <code>[prod only]</code> and <code>[not prod]</code> instead of a false conflict. Every command also supports <code>--json</code> for scripts and agents."
+            },
+            {
+                "heading": "Honest Limits",
+                "content": "Call resolution is best effort. Calls through reflection, lambdas passed as arguments, and dynamic proxies are recorded as unresolved, not guessed. The graph is a static picture of the code: it does not know runtime profiles or conditional beans, apart from security rule branch conditions. Liquibase YAML parsing covers the common changelog shapes and skips unusual constructs rather than misreading them."
+            },
+            {
+                "heading": "Read the Story",
+                "content": "The full story, including the 2 a.m. incident that started it, is in <a href=\"post.html?id=meet-spring-graph-the-codebase-that-answers-back\">Meet spring-graph, the Codebase That Answers Back</a>."
+            }
+        ]
+    },
+    {
         "id": "custom-search-shortcuts",
         "title": "Custom Search Shortcuts",
         "tagline": "A Chrome extension for customizable right-click search shortcuts.",

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Grep finds strings. A graph finds relationships.">
+<rect width="1200" height="560" fill="#0a0a0a"/>
+<text x="60" y="70" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#e5e5e5">Grep finds strings. A graph finds relationships.</text>
+<rect x="60" y="110" width="520" height="360" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="90" y="152" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#8c8c8c">grep -rn "orders" src/</text>
+<g font-family="Menlo, Consolas, monospace" font-size="17" fill="#8c8c8c">
+<text x="90" y="196">OrderService.java:41: // orders cache</text>
+<text x="90" y="228">Order.java:12: @Table(name = "orders")</text>
+<text x="90" y="260">log.info("orders fetched: {}", n);</text>
+<text x="90" y="292">OrderControllerTest.java:88: "/api/orders"</text>
+<text x="90" y="324">README.md: ...the orders endpoint...</text>
+<text x="90" y="356">V3__orders_index.sql: CREATE INDEX...</text>
+<text x="90" y="388">Customer.java:27: List&lt;Order&gt; orders;</text>
+<text x="90" y="420">... 214 more matches</text>
+</g>
+<text x="90" y="452" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#e50914">Which of these are connected?</text>
+<rect x="620" y="110" width="520" height="360" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+<text x="650" y="152" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#e5e5e5">spring-graph trace GET /api/orders</text>
+<g font-family="Menlo, Consolas, monospace" font-size="19" fill="#e5e5e5">
+<text x="650" y="210">GET /api/orders</text>
+<text x="680" y="248" fill="#8c8c8c">-&gt; OrderController.listOrders</text>
+<text x="680" y="286" fill="#8c8c8c">-&gt; OrderService.findAll</text>
+<text x="680" y="324" fill="#8c8c8c">-&gt; OrderRepository.findAll</text>
+<text x="680" y="362" fill="#8c8c8c">-&gt; Order -&gt; table orders</text>
+</g>
+<text x="650" y="420" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#e5e5e5">Tables: orders</text>
+<text x="650" y="452" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#8c8c8c">One chain. Same answer every run.</text>
+<text x="60" y="520" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#8c8c8c">At 2 a.m. you do not need more matches. You need the connected ones.</text>
+</svg>

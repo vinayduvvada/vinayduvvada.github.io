@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="One endpoint traced to its table, with the security rule that guards it">
+<rect width="1200" height="560" fill="#0a0a0a"/>
+<text x="60" y="70" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#e5e5e5">One endpoint, traced to its table</text>
+<text x="60" y="105" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#8c8c8c">spring-graph trace GET /api/orders, on the synthetic demo app</text>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<rect x="60" y="210" width="180" height="96" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+<text x="150" y="252" font-size="21" font-weight="700" fill="#e5e5e5">GET /api/orders</text>
+<text x="150" y="282" font-size="17" fill="#8c8c8c">endpoint</text>
+<rect x="280" y="210" width="190" height="96" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="375" y="252" font-size="20" font-weight="700" fill="#e5e5e5">OrderController</text>
+<text x="375" y="282" font-size="17" fill="#8c8c8c">listOrders</text>
+<rect x="510" y="210" width="170" height="96" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="595" y="252" font-size="20" font-weight="700" fill="#e5e5e5">OrderService</text>
+<text x="595" y="282" font-size="17" fill="#8c8c8c">findAll</text>
+<rect x="720" y="210" width="200" height="96" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="820" y="252" font-size="20" font-weight="700" fill="#e5e5e5">OrderRepository</text>
+<text x="820" y="282" font-size="17" fill="#8c8c8c">findAll</text>
+<rect x="960" y="210" width="180" height="96" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+<text x="1050" y="252" font-size="21" font-weight="700" fill="#e5e5e5">table orders</text>
+<text x="1050" y="282" font-size="17" fill="#8c8c8c">via entity Order</text>
+</g>
+<g stroke="#8c8c8c" stroke-width="2" fill="#8c8c8c">
+<line x1="240" y1="258" x2="272" y2="258"/><polygon points="272,251 284,258 272,265"/>
+<line x1="470" y1="258" x2="502" y2="258"/><polygon points="502,251 514,258 502,265"/>
+<line x1="680" y1="258" x2="712" y2="258"/><polygon points="712,251 724,258 712,265"/>
+<line x1="920" y1="258" x2="952" y2="258"/><polygon points="952,251 964,258 952,265"/>
+</g>
+<rect x="60" y="370" width="520" height="80" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="90" y="404" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e5e5e5">Guarded by: /** -&gt; authenticated</text>
+<text x="90" y="432" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#8c8c8c">POST /api/orders needs hasRole('ADMIN')</text>
+<rect x="620" y="370" width="520" height="80" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+<text x="650" y="404" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e5e5e5">/actuator/** -&gt; denyAll [prod only]</text>
+<text x="650" y="432" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#8c8c8c">profile branch recorded, no false conflict</text>
+<text x="60" y="520" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#8c8c8c">The repository to table hop lives in annotations. That is the hop grep and the IDE miss.</text>
+</svg>

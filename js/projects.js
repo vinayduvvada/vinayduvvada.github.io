@@ -139,6 +139,9 @@ async function renderProjects(projects) {
                         (project.chromeWebStore
                             ? '<a href="' + project.chromeWebStore + '" target="_blank" rel="noopener" class="project-chrome-link" onclick="event.stopPropagation()" title="Chrome Web Store"><i class="fab fa-chrome"></i></a>'
                             : '') +
+                        (project.pypi
+                            ? '<a href="' + project.pypi + '" target="_blank" rel="noopener" class="project-pypi-link" onclick="event.stopPropagation()" title="Install from PyPI" aria-label="Install from PyPI"><i class="fab fa-python"></i></a>'
+                            : '') +
                     '</div>' +
                 '</div>' +
             '</a>';

@@ -287,6 +287,19 @@ img {
     transform: translateY(-2px);
 }
 
+.btn-pypi {
+    background: #3775a9;
+    color: #fff;
+    border-color: #3775a9;
+}
+
+.btn-pypi:hover {
+    background: #2c5f88;
+    border-color: #2c5f88;
+    box-shadow: 0 4px 20px rgba(55, 117, 169, 0.35);
+    transform: translateY(-2px);
+}
+
 /* ============================================
    HERO SECTION
    ============================================ */
@@ -1443,6 +1456,26 @@ img {
 .project-chrome-link:hover {
     color: #4285f4;
     border-color: #4285f4;
+}
+
+.project-pypi-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color var(--transition), border-color var(--transition);
+    flex-shrink: 0;
+}
+
+.project-pypi-link:hover {
+    color: #3775a9;
+    border-color: #3775a9;
 }
 
 /* project-links row alignment */

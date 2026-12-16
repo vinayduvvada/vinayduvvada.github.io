@@ -205,6 +205,7 @@ async function loadProject() {
                     '<div class="project-detail-actions">' +
                         (project.github ? '<a href="' + project.github + '" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> View on GitHub</a>' : '') +
                         (project.chromeWebStore ? '<a href="' + project.chromeWebStore + '" target="_blank" rel="noopener" class="btn btn-chrome"><i class="fab fa-chrome"></i> Chrome Web Store</a>' : '') +
+                        (project.pypi ? '<a href="' + project.pypi + '" target="_blank" rel="noopener" class="btn btn-pypi"><i class="fab fa-python"></i> Install from PyPI</a>' : '') +
                         (project.demo ? '<a href="' + project.demo + '" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Live Demo</a>' : '') +
                     '</div>' +
                 '</div>' +

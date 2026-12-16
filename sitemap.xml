@@ -16,10 +16,12 @@
   <url><loc>https://vinayduvvada.github.io/tools/fever-sim/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/tools/retry-budget-planner.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- Projects -->
+  <url><loc>https://vinayduvvada.github.io/project.html?id=spring-graph</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/project.html?id=custom-search-shortcuts</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/project.html?id=browser_kanban</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/project.html?id=tab-stack</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <!-- Blog posts — newest first -->
+  <!-- Blog posts, newest first -->
+  <url><loc>https://vinayduvvada.github.io/post.html?id=meet-spring-graph-the-codebase-that-answers-back</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=code-review-bottleneck-coding-agents</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=open-weights-december-2026-what-open-actually-means</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=agentic-rag-from-vector-search-to-agentic-retrieval</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
