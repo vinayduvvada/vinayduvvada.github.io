@@ -3,13 +3,18 @@
         "id": "spring-graph",
         "title": "spring-graph",
         "tagline": "A deterministic, local-only knowledge graph for Spring Boot codebases.",
-        "description": "Point it at a Spring Boot repo and ask questions like \"which endpoints touch the orders table?\" or \"is this endpoint public?\" and get answers with the exact call chain behind them. No LLM calls, no network at runtime, no vector store. The graph is built by parsing your code and stored in a local SQLite file. Install with <code>pipx install spring-graph</code> from <a href=\"https://pypi.org/project/spring-graph/\" target=\"_blank\" rel=\"noopener\">PyPI</a>. Version 0.1.1 is live under the Apache-2.0 license and picked up about 121 downloads in its first week.",
+        "description": "Point it at a Spring Boot repo and ask questions like \"which endpoints touch the orders table?\" or \"is this endpoint public?\" and get answers with the exact call chain behind them. No LLM calls, no network at runtime, no vector store. The graph is built by parsing your code and stored in a local SQLite file. Install with <code>pipx install spring-graph</code> from <a href=\"https://pypi.org/project/spring-graph/\" target=\"_blank\" rel=\"noopener\">PyPI</a>. Version 0.1.2 is live under the Apache-2.0 license and picked up about 121 downloads in its first week. It is listed in the Official MCP Registry as <code>io.github.vinayduvvada/spring-graph</code>, and on Glama, TensorBlock, and mcpservers.org.",
         "icon": "fas fa-diagram-project",
         "featured": true,
         "tags": ["Spring Boot", "Python", "CLI", "MCP", "Apache-2.0"],
         "github": "https://github.com/vinayduvvada/spring-graph",
         "githubRepo": "vinayduvvada/spring-graph",
         "pypi": "https://pypi.org/project/spring-graph/",
+        "links": [
+            { "label": "Glama", "url": "https://glama.ai/mcp/servers/vinayduvvada/spring-graph", "icon": "fas fa-gauge-high" },
+            { "label": "TensorBlock", "url": "https://www.tensorblock.co/mcp/servers/github-vinayduvvada-spring-graph-91497ad1", "icon": "fas fa-cubes" },
+            { "label": "mcpservers.org", "url": "https://mcpservers.org/servers/vinayduvvada/spring-graph", "icon": "fas fa-server" }
+        ],
         "imagesPath": "screenshots",
         "readmePath": "README.md",
         "features": [

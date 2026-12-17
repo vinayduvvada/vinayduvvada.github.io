@@ -110,6 +110,9 @@ function displayHomepageProjects(projects) {
         const pypiLink = project.pypi
             ? `<a href="${project.pypi}" target="_blank" rel="noopener" class="project-pypi-link" onclick="event.stopPropagation()" title="Install from PyPI" aria-label="Install from PyPI"><i class="fab fa-python"></i></a>`
             : '';
+        const extraLinks = (project.links || []).map(link =>
+            `<a href="${link.url}" target="_blank" rel="noopener" class="project-link-icon" onclick="event.stopPropagation()" title="Listed on ${link.label}" aria-label="Listed on ${link.label}"><i class="${link.icon}"></i></a>`
+        ).join('');
         const featuredBadge = project.featured ? '<span class="featured-badge">FEATURED</span>' : '';
 
         card.innerHTML = `
@@ -130,6 +133,7 @@ function displayHomepageProjects(projects) {
                         ${githubLink}
                         ${chromeLink}
                         ${pypiLink}
+                        ${extraLinks}
                     </div>
                 </div>
             </a>

@@ -142,6 +142,9 @@ async function renderProjects(projects) {
                         (project.pypi
                             ? '<a href="' + project.pypi + '" target="_blank" rel="noopener" class="project-pypi-link" onclick="event.stopPropagation()" title="Install from PyPI" aria-label="Install from PyPI"><i class="fab fa-python"></i></a>'
                             : '') +
+                        (project.links || []).map(function (link) {
+                            return '<a href="' + link.url + '" target="_blank" rel="noopener" class="project-link-icon" onclick="event.stopPropagation()" title="Listed on ' + link.label + '" aria-label="Listed on ' + link.label + '"><i class="' + link.icon + '"></i></a>';
+                        }).join('') +
                     '</div>' +
                 '</div>' +
             '</a>';
