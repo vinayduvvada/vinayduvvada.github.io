@@ -6,14 +6,32 @@
         "description": "Point it at a Spring Boot repo and ask questions like \"which endpoints touch the orders table?\" or \"is this endpoint public?\" and get answers with the exact call chain behind them. No LLM calls, no network at runtime, no vector store. The graph is built by parsing your code and stored in a local SQLite file. Install with <code>pipx install spring-graph</code> from <a href=\"https://pypi.org/project/spring-graph/\" target=\"_blank\" rel=\"noopener\">PyPI</a>. Version 0.1.2 is live under the Apache-2.0 license and picked up about 121 downloads in its first week. It is listed in the Official MCP Registry as <code>io.github.vinayduvvada/spring-graph</code>, and on Glama, TensorBlock, and mcpservers.org.",
         "icon": "fas fa-diagram-project",
         "featured": true,
-        "tags": ["Spring Boot", "Python", "CLI", "MCP", "Apache-2.0"],
+        "tags": [
+            "Spring Boot",
+            "Python",
+            "CLI",
+            "MCP",
+            "Apache-2.0"
+        ],
         "github": "https://github.com/vinayduvvada/spring-graph",
         "githubRepo": "vinayduvvada/spring-graph",
         "pypi": "https://pypi.org/project/spring-graph/",
         "links": [
-            { "label": "Glama", "url": "https://glama.ai/mcp/servers/vinayduvvada/spring-graph", "icon": "fas fa-gauge-high" },
-            { "label": "TensorBlock", "url": "https://www.tensorblock.co/mcp/servers/github-vinayduvvada-spring-graph-91497ad1", "icon": "fas fa-cubes" },
-            { "label": "mcpservers.org", "url": "https://mcpservers.org/servers/vinayduvvada/spring-graph", "icon": "fas fa-server" }
+            {
+                "label": "Glama",
+                "url": "https://glama.ai/mcp/servers/vinayduvvada/spring-graph",
+                "icon": "fas fa-gauge-high"
+            },
+            {
+                "label": "TensorBlock",
+                "url": "https://www.tensorblock.co/mcp/servers/github-vinayduvvada-spring-graph-91497ad1",
+                "icon": "fas fa-cubes"
+            },
+            {
+                "label": "mcpservers.org",
+                "url": "https://mcpservers.org/servers/vinayduvvada/spring-graph",
+                "icon": "fas fa-server"
+            }
         ],
         "imagesPath": "screenshots",
         "readmePath": "README.md",
@@ -73,13 +91,167 @@
         ]
     },
     {
+        "id": "spring-mcp-gateway",
+        "title": "spring-mcp-gateway",
+        "tagline": "A Spring Boot starter that turns a Spring Boot application into an MCP gateway.",
+        "description": "One Streamable HTTP endpoint in front of your upstream MCP servers, with OAuth 2.1 resource server auth, per-tool access control, and structured audit logging. Add one dependency and your existing Spring Boot app becomes the front door, so agents connect to one governed endpoint instead of a pile of server configs. Version 0.1.0 is live on <a href=\"https://central.sonatype.com/artifact/io.github.vinayduvvada/spring-mcp-gateway-starter\" target=\"_blank\" rel=\"noopener\">Maven Central</a>. It is listed in the Official MCP Registry as <code>io.github.vinayduvvada/spring-mcp-gateway</code>, and on Glama and TensorBlock.",
+        "icon": "fas fa-shield-halved",
+        "featured": true,
+        "tags": [
+            "Spring Boot",
+            "Java",
+            "MCP",
+            "OAuth 2.1",
+            "Maven Central"
+        ],
+        "github": "https://github.com/vinayduvvada/spring-mcp-gateway",
+        "githubRepo": "vinayduvvada/spring-mcp-gateway",
+        "links": [
+            {
+                "label": "Maven Central",
+                "url": "https://central.sonatype.com/artifact/io.github.vinayduvvada/spring-mcp-gateway-starter",
+                "icon": "fab fa-java"
+            },
+            {
+                "label": "Glama",
+                "url": "https://glama.ai/mcp/servers/vinayduvvada/spring-mcp-gateway",
+                "icon": "fas fa-gauge-high"
+            },
+            {
+                "label": "TensorBlock",
+                "url": "https://www.tensorblock.co/mcp/servers/github-vinayduvvada-spring-mcp-gateway-e822c7f5",
+                "icon": "fas fa-cubes"
+            }
+        ],
+        "imagesPath": "screenshots",
+        "readmePath": "README.md",
+        "features": [
+            {
+                "icon": "fas fa-diagram-project",
+                "title": "One Endpoint, Many Servers",
+                "description": "Federation behind a single Streamable HTTP endpoint. Clients connect once and see a merged tool list from every upstream MCP server you register."
+            },
+            {
+                "icon": "fas fa-lock",
+                "title": "OAuth 2.1 Auth",
+                "description": "Runs as an OAuth 2.1 resource server, so callers authenticate the way the rest of your Spring stack already expects."
+            },
+            {
+                "icon": "fas fa-user-shield",
+                "title": "Per-Tool Access Control",
+                "description": "Role-based rules per tool, not just per server. A team can see the read tools and never be offered the write ones."
+            },
+            {
+                "icon": "fas fa-list-check",
+                "title": "Audit Logging",
+                "description": "Structured audit records of who called which tool, so agent traffic is reviewable after the fact, not a black box."
+            },
+            {
+                "icon": "fas fa-route",
+                "title": "Safe Routing",
+                "description": "Tool calls route to the right upstream, with dual-era support so older and newer MCP clients and servers can sit behind the same gateway."
+            },
+            {
+                "icon": "fas fa-compass",
+                "title": "Discovery",
+                "description": "Server Card publishing, so clients and registries can find what the gateway offers without hand-written config."
+            }
+        ],
+        "sections": [
+            {
+                "heading": "When You Would Use This",
+                "content": "Your team has three MCP servers now: one for tickets, one for docs, one someone wrote for the internal API. Every developer wires all three into every client by hand, the tokens live in config files, and nobody can answer a simple question: who called the delete tool last Tuesday?<br><br>spring-mcp-gateway is the front door you put in front of that. One endpoint, real auth, rules per tool, and an audit trail. It runs inside the Spring Boot app you already operate, so there is no separate Python sidecar to deploy and watch."
+            },
+            {
+                "heading": "Install",
+                "content": "Add the starter from <a href=\"https://central.sonatype.com/artifact/io.github.vinayduvvada/spring-mcp-gateway-starter\" target=\"_blank\" rel=\"noopener\">Maven Central</a>: <code>io.github.vinayduvvada:spring-mcp-gateway-starter:0.1.0</code>. Configure your upstream servers and auth in your usual Spring properties, and the gateway auto-configuration does the rest. The README on <a href=\"https://github.com/vinayduvvada/spring-mcp-gateway\" target=\"_blank\" rel=\"noopener\">GitHub</a> walks through a first setup."
+            },
+            {
+                "heading": "Honest Limits",
+                "content": "This is version 0.1.0, a first release. The shape is right for a team that wants one governed MCP endpoint inside its Spring stack, but expect the configuration surface to keep moving as real deployments push on it. Issues and feedback on GitHub are welcome."
+            }
+        ]
+    },
+    {
+        "id": "toolledger",
+        "title": "toolledger",
+        "tagline": "Reads your configs, runs nothing, sends nothing.",
+        "description": "An MCP configuration ledger. See what your MCP setup costs in each client, which servers you never use, and what changed behind your back, without running or sending anything. Credentials are never fetched, printed, or stored. Install with <code>pipx install toolledger</code> from <a href=\"https://pypi.org/project/toolledger/\" target=\"_blank\" rel=\"noopener\">PyPI</a>. Version 0.1.0 is live under the Apache-2.0 license.",
+        "icon": "fas fa-book-open",
+        "featured": true,
+        "tags": [
+            "Python",
+            "CLI",
+            "MCP",
+            "Local-First",
+            "Apache-2.0"
+        ],
+        "github": "https://github.com/vinayduvvada/toolledger",
+        "githubRepo": "vinayduvvada/toolledger",
+        "pypi": "https://pypi.org/project/toolledger/",
+        "imagesPath": "screenshots",
+        "readmePath": "README.md",
+        "features": [
+            {
+                "icon": "fas fa-magnifying-glass",
+                "title": "Scan Every Client",
+                "description": "<code>toolledger scan</code> finds MCP config files across Claude Code, Claude Desktop, Cursor, VS Code, Codex, and Windsurf, read-only, and flags plaintext secrets by key name only. Values are never printed."
+            },
+            {
+                "icon": "fas fa-coins",
+                "title": "What It Costs",
+                "description": "<code>toolledger cost</code> estimates the token cost of your tool definitions per server and per client, as honest ranges. Catalogue cost and effective turn-zero cost, side by side."
+            },
+            {
+                "icon": "fas fa-moon",
+                "title": "Servers You Never Use",
+                "description": "<code>toolledger unused</code> checks opt-in local transcripts for evidence of use, so dead servers stop charging you tokens on every turn. No coverage is reported as no coverage, never as unused."
+            },
+            {
+                "icon": "fas fa-camera",
+                "title": "Snapshot and Diff",
+                "description": "<code>toolledger snapshot</code> writes a secret-free lockfile you can commit. <code>toolledger diff</code> reports drift by severity, including tool description and schema changes, the rug-pull early warning."
+            },
+            {
+                "icon": "fas fa-circle-check",
+                "title": "CI Gates",
+                "description": "<code>toolledger check</code> fails a build on token budget, growth, drift, or plaintext secrets. Gates that cannot be evaluated fail closed, with the reason stated."
+            },
+            {
+                "icon": "fas fa-file-lines",
+                "title": "Report and Scorecard",
+                "description": "<code>toolledger report</code> builds a shareable local report with a grade, and the GitHub Action posts a pull request scorecard when MCP config changes. Secret values never appear in either."
+            }
+        ],
+        "sections": [
+            {
+                "heading": "When You Would Use This",
+                "content": "You added MCP servers one at a time, each for a good reason. Six months later every client starts slower, the tool list is long, and you could not say which servers you still use or what any of them cost. One of them may have changed its tool descriptions since you approved it. You would not know.<br><br>toolledger reads the config files you already have and keeps the ledger: cost per client, unused servers, and a lockfile diff when something changes. It runs nothing by default and sends nothing anywhere, so checking is safe even when the configs hold credentials."
+            },
+            {
+                "heading": "Install",
+                "content": "<code>pipx install toolledger</code>, then <code>toolledger scan</code> and <code>toolledger report --open</code>. The report never contains secret values, so it is safe to screenshot and share. Get it from <a href=\"https://pypi.org/project/toolledger/\" target=\"_blank\" rel=\"noopener\">PyPI</a> or read the source on <a href=\"https://github.com/vinayduvvada/toolledger\" target=\"_blank\" rel=\"noopener\">GitHub</a>."
+            },
+            {
+                "heading": "Honest Limits",
+                "content": "This is version 0.1.0, a first release. Cost numbers are ranges from a dated model of how each client loads tools, not exact counts, and unused detection is evidence from transcripts you opt into, not proof. Where the tool cannot judge, it says so instead of guessing."
+            }
+        ]
+    },
+    {
         "id": "custom-search-shortcuts",
         "title": "Custom Search Shortcuts",
         "tagline": "A Chrome extension for customizable right-click search shortcuts.",
         "description": "A Chrome extension that adds customizable search shortcuts to your right-click context menu. Quickly search selected text across multiple search engines and websites with support for environment variables and dynamic URL templates.",
         "icon": "fas fa-search",
         "featured": true,
-        "tags": ["Chrome Extension", "Manifest V3", "JavaScript", "Context Menu", "MIT License"],
+        "tags": [
+            "Chrome Extension",
+            "Manifest V3",
+            "JavaScript",
+            "Context Menu",
+            "MIT License"
+        ],
         "github": "https://github.com/vinayduvvada/custom_search_shortcuts",
         "githubRepo": "vinayduvvada/custom_search_shortcuts",
         "chromeWebStore": "https://chromewebstore.google.com/detail/custom-search-shortcuts-r/hfjpbokofaibcjgnkbheeeiogckdockd",
@@ -119,6 +291,10 @@
         ],
         "sections": [
             {
+                "heading": "When You Would Use This",
+                "content": "You are reading a stack trace at work. The error mentions a class you have never seen, and now you need to search it in three places: the internal wiki, the staging logs, and plain Google. Each search means copying the text, opening a new tab, finding the right site, and pasting. Do that twenty times a day and it stops feeling small.<br><br>With Custom Search Shortcuts, you select the text, right-click, and pick where it goes. Your own sites sit in the menu next to the search engines, and environment variables mean the same shortcut can point at dev, staging, or prod without editing the URL each time. The command palette covers the keyboard side, so most lookups finish before your hand leaves the mouse."
+            },
+            {
                 "heading": "How It Works",
                 "content": "Install the extension, add your favorite search engines and websites, and right-click any selected text to instantly search across them. Use environment variables and dynamic URL templates for powerful, context-aware searches."
             },
@@ -135,7 +311,13 @@
         "description": "A Chrome extension to manage browser tabs with a Kanban board, project grouping, drag-and-drop, and workflow states. Includes a dashboard, archive, trash, auto-snapshots, and full export/import.",
         "icon": "fas fa-columns",
         "featured": true,
-        "tags": ["Chrome Extension", "Manifest V3", "JavaScript", "Kanban", "Productivity"],
+        "tags": [
+            "Chrome Extension",
+            "Manifest V3",
+            "JavaScript",
+            "Kanban",
+            "Productivity"
+        ],
         "github": "https://github.com/vinayduvvada/browser_kanban",
         "githubRepo": "vinayduvvada/browser_kanban",
         "chromeWebStore": "https://chromewebstore.google.com/detail/browser-kanban-%E2%80%93-visual-t/achgbkoodbkbbmjlmmhcmcnbnbokkepm",
@@ -175,6 +357,10 @@
         ],
         "sections": [
             {
+                "heading": "When You Would Use This",
+                "content": "It is Friday afternoon and your browser has forty tabs open. Half are for the release you are shipping, some are docs you meant to read, and a few you are afraid to close because you might need them on Monday. The tab strip stopped being useful somewhere around tab twenty, and finding anything means squinting at favicons.<br><br>Browser Kanban turns those tabs into a board you can actually read. Drag tabs into columns by project or status, park the Monday ones instead of closing them, and jump back with the quick switcher when you need one. Idle tabs can suspend themselves, so the board stays tidy without eating memory, and snapshots mean a crash does not take your whole week with it."
+            },
+            {
                 "heading": "How It Works",
                 "content": "Use the popup to quickly add tabs to groups, or open the full Kanban dashboard to drag tabs between workflow columns. Configure up to 5 custom states, auto-snapshots, badge counts, and more from Settings."
             },
@@ -191,7 +377,12 @@
         "description": "A Chrome extension that lets you save a list of URLs and open them all at once with a single click. Features dark/light/system theme, live URL count badge, favicon previews, and configurable tab launch behavior.",
         "icon": "fas fa-layer-group",
         "featured": false,
-        "tags": ["Chrome Extension", "Manifest V3", "JavaScript", "Productivity"],
+        "tags": [
+            "Chrome Extension",
+            "Manifest V3",
+            "JavaScript",
+            "Productivity"
+        ],
         "github": "https://github.com/vinayduvvada/tab_stack",
         "githubRepo": "vinayduvvada/tab_stack",
         "chromeWebStore": "https://chromewebstore.google.com/detail/tabstack/mbdglohegjplfopdnhhdjefcnncoiknf",
@@ -220,6 +411,10 @@
             }
         ],
         "sections": [
+            {
+                "heading": "When You Would Use This",
+                "content": "Every morning starts the same way. You open the ticket board, the staging site, the logs, the docs, and the same three dashboards, one bookmark at a time. It takes two minutes, it happens every day, and on the days you skip one, you find out in the middle of a meeting.<br><br>TabStack saves that list once. Name the stack, add the URLs, and one click opens the whole set in order. Make one stack for work mornings, one for release checks, one for the project you only touch on Fridays. The badge shows how many tabs a stack holds, so there are no surprises before you click."
+            },
             {
                 "heading": "How It Works",
                 "content": "Add your daily URLs to the list, configure launch settings (new window, delay between tabs, focus first tab), and click Open Tabs. Settings sync across devices via chrome.storage.sync."

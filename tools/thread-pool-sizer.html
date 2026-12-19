@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thread Pool Sizer: How Many Threads Do You Need? Free | Vinay Duvvada</title>
+    <meta name="description" content="Free thread pool sizer. Enter requests per second and how long each request holds a thread, and see the threads you need, utilization, queue wait, and paste-ready Spring Boot, Java, or Python settings. Runs entirely in your browser.">
+    <link rel="canonical" href="https://vinayduvvada.github.io/tools/thread-pool-sizer.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Vinay Duvvada">
+    <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinay Duvvada">
+    <meta property="og:title" content="Thread Pool Sizer: How Many Threads Do You Need? Free">
+    <meta property="og:description" content="Requests per second times thread hold time tells you the pool size. See utilization, queue wait, and the setting to paste. Free and private, no sign-up.">
+    <meta property="og:url" content="https://vinayduvvada.github.io/tools/thread-pool-sizer.html">
+    <meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thread Pool Sizer: How Many Threads Do You Need? Free">
+    <meta name="twitter:description" content="Requests per second times thread hold time tells you the pool size. See utilization, queue wait, and the setting to paste. Free and private, no sign-up.">
+    <meta name="twitter:image" content="https://vinayduvvada.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vinayduvvada.github.io/#person",
+          "name": "Vinay Duvvada",
+          "url": "https://vinayduvvada.github.io/",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 12+ years of experience designing, developing, and scaling enterprise applications across e-commerce, ticketing, automobile, insurance, and cloud domains. Currently at ServiceNow, previously at Microsoft.",
+          "knowsAbout": ["Distributed Systems", "Microservices", "Event-Driven Architecture", "AI", "Machine Learning", "Java", "Python", "JavaScript", "Chrome Extensions"],
+          "sameAs": [
+            "https://github.com/vinayduvvada",
+            "https://linkedin.com/in/vinayduvvada",
+            "https://vinayduvvada.github.io/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vinayduvvada.github.io/#website",
+          "url": "https://vinayduvvada.github.io/",
+          "name": "Vinay Duvvada",
+          "author": { "@id": "https://vinayduvvada.github.io/#person" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/thread-pool-sizer.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html" class="active">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="planner-page">
+        <section class="section planner-hero">
+            <div class="section-container">
+                <p class="planner-eyebrow"><i class="fas fa-layer-group"></i> Free tool &middot; No sign-up &middot; Runs in your browser</p>
+                <h1 class="planner-title">Thread Pool Sizer</h1>
+                <p class="planner-subtitle">
+                    Most thread pools are sized by copying a number from another service. Two
+                    numbers from your own traffic do better: how many requests arrive each
+                    second, and how long each one holds a thread. Put those in and see the
+                    pool size that keeps queue waits short, what your current pool can actually
+                    carry, and the setting to paste. Everything runs in your browser.
+                </p>
+
+                <div class="planner-presets" role="group" aria-label="Presets">
+                    <button type="button" class="preset-btn" data-preset="api">
+                        <i class="fas fa-bolt"></i> Sample: API service, 400 req/s
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="checkout">
+                        <i class="fas fa-cart-shopping"></i> Checkout at peak, 900 req/s
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="worker">
+                        <i class="fas fa-gears"></i> Background workers, slow jobs
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tool-story">
+            <div class="section-container">
+                <h2 class="section-title">When you would use this</h2>
+                <p>It is the week before a sale and someone asks whether the checkout service can take double traffic. The pool is set to 200 threads because that is what the last service used. Nobody knows if 200 is generous or already too small, and the load test is booked for Thursday, which is late to find out.</p>
+                <p>Open this page with two numbers from your dashboards: requests per second at peak, and how long a request holds a thread on average. You get the pool size that keeps waits short at a burst, what the current 200 can really carry, and whether the database pool behind it is the tighter limit. Then Thursday's load test checks a decision instead of discovering one.</p>
+                <p class="tool-story-cta">Why are you waiting? Try the tool below with your own numbers.</p>
+            </div>
+        </section>
+
+        <section class="section planner-main">
+            <div class="section-container planner-grid">
+
+                <form class="planner-card planner-form" id="calcForm" novalidate>
+                    <h2><i class="fas fa-sliders"></i> Your service</h2>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Requests <span class="field-hint">per second, typical peak</span></span>
+                            <input type="number" id="arrivalRate" min="0.01" max="100000" step="any" placeholder="e.g. 400" required>
+                        </label>
+                        <label class="field">
+                            <span>Thread hold time <span class="field-hint">ms per request</span></span>
+                            <input type="number" id="serviceMs" min="0.1" max="60000" step="any" placeholder="e.g. 120" required>
+                            <small class="field-note">How long one request keeps a thread busy, including waiting on the database or a downstream call. Use the mean, not p99.</small>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Current threads</span>
+                            <input type="number" id="currentThreads" min="1" max="100000" step="1" placeholder="e.g. 64" required>
+                        </label>
+                        <label class="field">
+                            <span>Target utilization <span class="field-hint">%</span></span>
+                            <input type="number" id="targetUtil" min="10" max="95" step="1" placeholder="e.g. 70" required>
+                            <small class="field-note">Queue waits grow fast past about 80%. 60 to 75% is a sane target for a user-facing service.</small>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Burst multiplier</span>
+                            <input type="number" id="burstFactor" min="1" max="10" step="0.1" placeholder="e.g. 1.5" required>
+                            <small class="field-note">Size for a spike above typical peak. 1.5 means 50% more traffic than the number above.</small>
+                        </label>
+                        <label class="field">
+                            <span>Queue capacity <span class="field-hint">optional</span></span>
+                            <input type="number" id="queueCapacity" min="0" max="1000000" step="1" placeholder="e.g. 200">
+                            <small class="field-note">Requests allowed to wait. Used in the settings snippet and the queue warnings.</small>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span>Downstream connection pool <span class="field-hint">optional</span></span>
+                        <input type="number" id="poolSize" min="1" max="100000" step="1" placeholder="e.g. 50">
+                        <small class="field-note">Database or HTTP client pool each request needs. Threads past this number mostly wait on the pool.</small>
+                    </label>
+
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate</button>
+                        <button type="button" class="btn btn-outline" id="sampleBtn"><i class="fas fa-flask"></i> Try sample data</button>
+                        <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+                        <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
+                    </div>
+                    <p class="form-note" id="copyNote" hidden>Link copied. It contains only the settings above, no personal data.</p>
+                </form>
+
+                <div class="planner-results" aria-live="polite">
+                    <div class="result-cards">
+                        <div class="result-card result-card--primary">
+                            <span class="result-label">Recommended threads</span>
+                            <strong class="result-value" id="resultThreads">—</strong>
+                            <span class="result-sub" id="resultThreadsSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Busy threads, average</span>
+                            <strong class="result-value" id="resultBusy">—</strong>
+                            <span class="result-sub" id="resultBusySub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Current pool utilization</span>
+                            <strong class="result-value" id="resultUtil">—</strong>
+                            <span class="result-sub" id="resultUtilSub">—</span>
+                        </div>
+                        <div class="result-card result-card--save">
+                            <span class="result-label">Queue wait, current pool</span>
+                            <strong class="result-value" id="resultWait">—</strong>
+                            <span class="result-sub" id="resultWaitSub">—</span>
+                        </div>
+                    </div>
+
+                    <div class="planner-card arm-box" id="verdictBox" hidden>
+                        <h3><i class="fas fa-scale-balanced"></i> The short answer</h3>
+                        <p id="verdictText"></p>
+                    </div>
+
+                    <div class="planner-card chart-card">
+                        <h3><i class="fas fa-chart-column"></i> Utilization at burst traffic, by pool size</h3>
+                        <canvas id="utilChart" width="640" height="260" aria-label="Bar chart of thread pool utilization at burst traffic for several pool sizes, with the target and 100 percent lines"></canvas>
+                        <p class="chart-legend"><span class="legend-loss"></span> Utilization at burst &nbsp; <span class="legend-gold"></span> Your target &nbsp; <span class="legend-now"></span> 100% (queue grows without bound)</p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-table"></i> Pool sizes side by side, at burst traffic</h3>
+                            <div class="schedule-controls">
+                                <button type="button" class="btn btn-outline btn-small" id="exportCsvBtn"><i class="fas fa-download"></i> Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr><th>Threads</th><th>Utilization</th><th>Max req/s</th><th>Chance of waiting</th><th>Average queue wait</th><th>p95 queue wait</th></tr>
+                                </thead>
+                                <tbody id="scenarioBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">Waits come from the M/M/c queue model (Erlang C): arrivals are random, hold times vary around the mean. Real traffic is lumpier, so treat the waits as a floor, not a promise.</p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-code"></i> Paste-ready settings</h3>
+                            <div class="schedule-controls">
+                                <label class="code-lang"><span class="field-hint">Format</span>
+                                    <select id="codeLang">
+                                        <option value="spring" selected>Spring Boot</option>
+                                        <option value="java">Java executor</option>
+                                        <option value="python">Python</option>
+                                    </select>
+                                </label>
+                                <button type="button" class="btn btn-outline btn-small" id="copyCodeBtn"><i class="fas fa-copy"></i> Copy code</button>
+                            </div>
+                        </div>
+                        <pre class="code-block" id="codeBlock" tabindex="0"></pre>
+                        <p class="form-note" id="copyCodeNote" hidden>Settings copied.</p>
+                        <p class="table-note">One instance of your service. If you run several instances behind a load balancer, divide the request rate by the instance count first, then size each pool.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="section section-alt planner-faq">
+            <div class="section-container">
+                <h2 class="section-title">How it works</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-square-root-variable"></i> The one multiplication</h3>
+                        <p>Average busy threads equals requests per second times hold time in seconds. This is Little's law. At 400 requests a second holding a thread for 120 ms, about 48 threads are busy at any moment. The recommended pool divides the burst version of that number by your target utilization, so there is always slack for randomness.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-hourglass-half"></i> Why not run at 95%?</h3>
+                        <p>Arrivals do not space themselves out. At high utilization a short burst has nowhere to go, so requests queue, and the queue drains slowly because almost every thread is already busy. Past about 80% the average wait climbs steeply, and at 100% it never catches up. Headroom is not waste here; it is what absorbs the burst.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-database"></i> Threads are not the only pool</h3>
+                        <p>If every request needs a database connection and that pool holds 50, then thread 51 onward mostly waits for a connection. The hold time you entered already includes that waiting, which inflates the thread count you seem to need. Check the tighter pool first; sometimes the fix is connections, or a faster query, not threads.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-triangle-exclamation"></i> What this tool does not decide</h3>
+                        <p>Whether blocking threads are the right model at all. A service that mostly waits on network calls may do better with virtual threads or an async stack, where this arithmetic changes. It also cannot see CPU saturation: if each request burns real CPU, cores become the limit long before threads do.</p>
+                    </div>
+                </div>
+                <p class="sources-note">Background reading: Little's law and queueing basics in any operations research text; the Erlang C formula for the chance a request waits in an M/M/c queue; Brian Goetz, "Java Concurrency in Practice", chapter 8, on sizing thread pools from arrival rate and service time. The presets are illustrative starting points, not recommendations for your service. Measure your own request rate and hold time.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
+                <p>Building, writing, and sharing — one commit at a time.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigate</h4>
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/thread-pool-sizer.js"></script>
+</body>
+</html>

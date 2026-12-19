@@ -50,9 +50,9 @@ async function fetchReadme(repo, readmePath) {
             var url2 = GITHUB_RAW + '/' + repo + '/master/' + file;
             var res2 = await fetch(url2);
             if (!res2.ok) return null;
-            return await res2.text();
+            return { text: await res2.text(), branch: 'master' };
         }
-        return await res.text();
+        return { text: await res.text(), branch: branch };
     } catch (e) {
         console.warn('Could not fetch README for', repo, e.message);
         return null;
@@ -85,11 +85,34 @@ function buildDetailGallery(images, title) {
  * @param {string} markdown
  * @returns {string}
  */
-function buildReadmeSection(markdown) {
+function buildReadmeSection(readme, repo) {
+    var markdown = readme.text;
     var rendered;
     if (typeof marked !== 'undefined') {
         marked.setOptions({ breaks: true, gfm: true });
         rendered = marked.parse(markdown);
+        // Badge lines in a README become <br>-separated links in one
+        // paragraph; drop those breaks so badges sit in one row
+        var badgeBr = /(<\/a>)\s*<br\s*\/?>\s*(<a[^>]*>\s*<img[^>]*(?:shields\.io|badge|glama\.ai|tensorblock|mcpservers\.org))/g;
+        var prev;
+        do {
+            prev = rendered;
+            rendered = rendered.replace(badgeBr, '$1 $2');
+        } while (rendered !== prev);
+        if (repo) {
+            // Relative image and link paths in a README only resolve on
+            // GitHub; point them at the repo so they work on this site too
+            var rawBase = GITHUB_RAW + '/' + repo + '/' + readme.branch + '/';
+            var blobBase = 'https://github.com/' + repo + '/blob/' + readme.branch + '/';
+            rendered = rendered.replace(/<img([^>]*?)\ssrc="([^"]+)"/g, function (m, attrs, src) {
+                if (/^(https?:|data:|\/)/.test(src)) return m;
+                return '<img' + attrs + ' src="' + rawBase + src.replace(/^\.\//, '') + '"';
+            });
+            rendered = rendered.replace(/<a([^>]*?)\shref="([^"]+)"/g, function (m, attrs, href) {
+                if (/^(https?:|mailto:|#|\/)/.test(href)) return m;
+                return '<a' + attrs + ' href="' + blobBase + href.replace(/^\.\//, '') + '"';
+            });
+        }
     } else {
         // Plain text fallback — escape HTML and wrap in <pre>
         rendered = '<pre>' + markdown.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>';
@@ -178,9 +201,19 @@ async function loadProject() {
                 '</div>';
         }
 
+        // The story goes first, right after the description, so a visitor
+        // gets the idea before the feature list
+        var storyHtml = '';
         var sectionsHtml = '';
         if (project.sections && project.sections.length) {
-            sectionsHtml = project.sections.map(function (s) {
+            var story = project.sections.filter(function (s) { return s.heading === 'When You Would Use This'; })[0];
+            if (story) {
+                storyHtml = '<div class="project-section">' +
+                    '<h2>' + story.heading + '</h2>' +
+                    '<p>' + story.content + '</p>' +
+                '</div>';
+            }
+            sectionsHtml = project.sections.filter(function (s) { return s.heading !== 'When You Would Use This'; }).map(function (s) {
                 return '<div class="project-section">' +
                     '<h2>' + s.heading + '</h2>' +
                     '<p>' + s.content + '</p>' +
@@ -214,6 +247,7 @@ async function loadProject() {
                 '</div>' +
                 '<div class="project-detail-body">' +
                     '<p>' + project.description + '</p>' +
+                    storyHtml +
                     featuresHtml +
                     sectionsHtml +
                 '</div>' +
@@ -228,7 +262,7 @@ async function loadProject() {
         var githubContent = document.getElementById('githubContent');
         if (githubContent) {
             var galleryHtml = buildDetailGallery(images, project.title);
-            var readmeHtml = readmeText ? buildReadmeSection(readmeText) : '';
+            var readmeHtml = readmeText ? buildReadmeSection(readmeText, project.githubRepo) : '';
             githubContent.innerHTML = galleryHtml + readmeHtml;
             if (!galleryHtml && !readmeHtml) {
                 githubContent.innerHTML = '';

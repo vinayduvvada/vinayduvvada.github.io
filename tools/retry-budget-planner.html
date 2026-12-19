@@ -101,6 +101,15 @@
             </div>
         </section>
 
+        <section class="section tool-story">
+            <div class="section-container">
+                <h2 class="section-title">When you would use this</h2>
+                <p>Your checkout calls a payment API. Most days it answers in 200 milliseconds. One evening it starts timing out, and your code retries five times with a fixed two-second pause. Now every checkout takes ten seconds to fail, your threads pile up, and when the payment service comes back, thousands of clients retry in the same instant and knock it over again.</p>
+                <p>This is the page you open before that evening. Put in your base delay, multiplier, cap, and attempts, and see what the policy actually costs: the typical wait, the bad-case wait, and the chance one attempt gets through. Pick a jitter strategy, copy the code, and ship a retry policy you chose on purpose instead of one you inherited from a tutorial.</p>
+                <p class="tool-story-cta">Why are you waiting? Try the tool below with your own numbers.</p>
+            </div>
+        </section>
+
         <section class="section planner-main">
             <div class="section-container planner-grid">
 
@@ -245,13 +254,6 @@
             </div>
         </section>
 
-        <section class="section tool-story">
-            <div class="section-container">
-                <h2 class="section-title">When you would use this</h2>
-                <p>Your checkout calls a payment API. Most days it answers in 200 milliseconds. One evening it starts timing out, and your code retries five times with a fixed two-second pause. Now every checkout takes ten seconds to fail, your threads pile up, and when the payment service comes back, thousands of clients retry in the same instant and knock it over again.</p>
-                <p>This is the page you open before that evening. Put in your base delay, multiplier, cap, and attempts, and see what the policy actually costs: the typical wait, the bad-case wait, and the chance one attempt gets through. Pick a jitter strategy, copy the code, and ship a retry policy you chose on purpose instead of one you inherited from a tutorial.</p>
-            </div>
-        </section>
 
         <section class="section section-alt planner-faq">
             <div class="section-container">
