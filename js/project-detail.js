@@ -89,7 +89,7 @@ function buildReadmeSection(readme, repo) {
     var markdown = readme.text;
     var rendered;
     if (typeof marked !== 'undefined') {
-        marked.setOptions({ breaks: true, gfm: true });
+        marked.setOptions({ breaks: false, gfm: true });
         rendered = marked.parse(markdown);
         // Badge lines in a README become <br>-separated links in one
         // paragraph; drop those breaks so badges sit in one row

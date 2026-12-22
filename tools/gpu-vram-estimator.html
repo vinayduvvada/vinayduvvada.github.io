@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPU VRAM Estimator for LLMs: Will It Fit? Free | Vinay Duvvada</title>
+    <meta name="description" content="Free GPU VRAM estimator for LLM inference. Enter model size, quantization, context length, and batch size to see weights, KV cache, and total memory, and which GPUs from RTX 4090 to H200 can hold it. Runs entirely in your browser.">
+    <link rel="canonical" href="https://vinayduvvada.github.io/tools/gpu-vram-estimator.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Vinay Duvvada">
+    <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinay Duvvada">
+    <meta property="og:title" content="GPU VRAM Estimator for LLMs: Will It Fit? Free">
+    <meta property="og:description" content="Weights are only half the bill. Add the KV cache for your context and batch size, then see which GPUs can actually hold the model. Free and private, no sign-up.">
+    <meta property="og:url" content="https://vinayduvvada.github.io/tools/gpu-vram-estimator.html">
+    <meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GPU VRAM Estimator for LLMs: Will It Fit? Free">
+    <meta name="twitter:description" content="Weights are only half the bill. Add the KV cache for your context and batch size, then see which GPUs can actually hold the model. Free and private, no sign-up.">
+    <meta name="twitter:image" content="https://vinayduvvada.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vinayduvvada.github.io/#person",
+          "name": "Vinay Duvvada",
+          "url": "https://vinayduvvada.github.io/",
+          "jobTitle": "Staff Software Engineer",
+          "description": "Staff Software Engineer with 12+ years of experience designing, developing, and scaling enterprise applications across e-commerce, ticketing, automobile, insurance, and cloud domains. Currently at ServiceNow, previously at Microsoft.",
+          "knowsAbout": ["Distributed Systems", "Microservices", "Event-Driven Architecture", "AI", "Machine Learning", "Java", "Python", "JavaScript", "Chrome Extensions"],
+          "sameAs": [
+            "https://github.com/vinayduvvada",
+            "https://linkedin.com/in/vinayduvvada",
+            "https://vinayduvvada.github.io/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vinayduvvada.github.io/#website",
+          "url": "https://vinayduvvada.github.io/",
+          "name": "Vinay Duvvada",
+          "author": { "@id": "https://vinayduvvada.github.io/#person" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/gpu-vram-estimator.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html" class="active">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="planner-page">
+        <section class="section planner-hero">
+            <div class="section-container">
+                <p class="planner-eyebrow"><i class="fas fa-microchip"></i> Free tool &middot; No sign-up &middot; Runs in your browser</p>
+                <h1 class="planner-title">GPU VRAM Estimator for LLMs</h1>
+                <p class="planner-subtitle">
+                    A model that fits on paper still runs out of memory in practice, because
+                    the weights are only part of the bill. Every token of context, for every
+                    request you serve at once, sits in the KV cache. Put in your model,
+                    quantization, context length, and batch size, and see the full memory
+                    picture and which common GPUs can hold it.
+                </p>
+
+                <div class="planner-presets" role="group" aria-label="Presets">
+                    <button type="button" class="preset-btn" data-preset="home8b">
+                        <i class="fas fa-house"></i> Sample: 8B at home, long context
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="serve70b">
+                        <i class="fas fa-server"></i> Serving 70B, 8 users at once
+                    </button>
+                    <button type="button" class="preset-btn" data-preset="quant70b">
+                        <i class="fas fa-compress"></i> 70B quantized, one user
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tool-story">
+            <div class="section-container">
+                <h2 class="section-title">When you would use this</h2>
+                <p>Your team wants to self-host an 8B model for an internal assistant. The quantized weights are only about 5 GB, so a 24 GB card looks like plenty. Then someone sets the context to 32K tokens and lets four people use it at the same time, and the server dies with an out-of-memory error on the first busy morning. The weights never changed. The KV cache did: at 128 KiB per token, four 32K conversations need about 17 GB on their own.</p>
+                <p>This page does that arithmetic before you rent or buy anything. Pick a model shape, set the context and how many requests run at once, and you see weights, KV cache, and runtime room as separate lines, plus which cards from an RTX 4090 to an H200 hold the total and how much context each one leaves you.</p>
+                <p class="tool-story-cta">Why are you waiting? Try the tool below with your own numbers.</p>
+            </div>
+        </section>
+
+        <section class="section planner-main">
+            <div class="section-container planner-grid">
+
+                <form class="planner-card planner-form" id="calcForm" novalidate>
+                    <h2><i class="fas fa-sliders"></i> Your model and workload</h2>
+
+                    <label class="field">
+                        <span>Model preset</span>
+                        <select id="preset">
+                            <option value="llama31-8b" selected>Llama 3.1 8B (8.03B params)</option>
+                            <option value="llama33-70b">Llama 3.1 / 3.3 70B (70.55B params)</option>
+                            <option value="llama32-1b">Llama 3.2 1B (1.24B params)</option>
+                            <option value="llama2-7b">Llama 2 7B (about 7B params, no grouped-query attention)</option>
+                            <option value="custom">Custom model shape</option>
+                        </select>
+                        <small class="field-note">Presets fill the shape fields below from each model's published config. Edit any field and it becomes a custom shape.</small>
+                    </label>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Parameters <span class="field-hint">billions</span></span>
+                            <input type="number" id="paramsB" min="0.1" max="2000" step="any" placeholder="e.g. 8.03" required>
+                        </label>
+                        <label class="field">
+                            <span>Layers</span>
+                            <input type="number" id="layers" min="1" max="500" step="1" placeholder="e.g. 32" required>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>KV heads</span>
+                            <input type="number" id="kvHeads" min="1" max="256" step="1" placeholder="e.g. 8" required>
+                            <small class="field-note">num_key_value_heads in config.json. Grouped-query attention keeps this small, which is why newer models cache far less per token.</small>
+                        </label>
+                        <label class="field">
+                            <span>Head dimension</span>
+                            <input type="number" id="headDim" min="16" max="512" step="1" placeholder="e.g. 128" required>
+                            <small class="field-note">Usually hidden size divided by attention heads. 128 for most Llama models.</small>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Weight precision</span>
+                            <select id="quant">
+                                <option value="16">FP16 / BF16 (16 bits per weight)</option>
+                                <option value="8.5">GGUF Q8_0 (about 8.5 bits)</option>
+                                <option value="8">FP8 / INT8 (8 bits)</option>
+                                <option value="5" selected>GGUF Q4_K_M (about 5 bits)</option>
+                                <option value="4">INT4 / AWQ / GPTQ (about 4 bits)</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>KV cache precision</span>
+                            <select id="kvBytes">
+                                <option value="2" selected>FP16 / BF16 (2 bytes)</option>
+                                <option value="1">FP8 / INT8 (1 byte)</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Context length <span class="field-hint">tokens per request</span></span>
+                            <input type="number" id="context" min="128" max="2000000" step="1" placeholder="e.g. 32768" required>
+                        </label>
+                        <label class="field">
+                            <span>Concurrent requests <span class="field-hint">batch size</span></span>
+                            <input type="number" id="batch" min="1" max="10000" step="1" placeholder="e.g. 4" required>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span>Runtime allowance <span class="field-hint">GB</span></span>
+                        <input type="number" id="overhead" min="0" max="64" step="any" placeholder="e.g. 1.5" required>
+                        <small class="field-note">Room for the CUDA context, activations, and allocator slack. 1 to 2 GB is a reasonable starting point for llama.cpp or vLLM; raise it if your stack is heavier.</small>
+                    </label>
+
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Estimate</button>
+                        <button type="button" class="btn btn-outline" id="sampleBtn"><i class="fas fa-flask"></i> Try sample data</button>
+                        <button type="button" class="btn btn-outline" id="resetBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+                        <button type="button" class="btn btn-outline" id="copyLinkBtn"><i class="fas fa-link"></i> Copy link</button>
+                    </div>
+                    <p class="form-note" id="copyNote" hidden>Link copied. It contains only the settings above, no personal data.</p>
+                </form>
+
+                <div class="planner-results" aria-live="polite">
+                    <div class="result-cards">
+                        <div class="result-card result-card--primary">
+                            <span class="result-label">Total VRAM needed</span>
+                            <strong class="result-value" id="resultTotal">—</strong>
+                            <span class="result-sub" id="resultTotalSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Weights</span>
+                            <strong class="result-value" id="resultWeights">—</strong>
+                            <span class="result-sub" id="resultWeightsSub">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">KV cache</span>
+                            <strong class="result-value" id="resultKv">—</strong>
+                            <span class="result-sub" id="resultKvSub">—</span>
+                        </div>
+                        <div class="result-card result-card--save">
+                            <span class="result-label">Smallest GPU that fits</span>
+                            <strong class="result-value" id="resultGpu">—</strong>
+                            <span class="result-sub" id="resultGpuSub">—</span>
+                        </div>
+                    </div>
+
+                    <div class="planner-card arm-box" id="verdictBox" hidden>
+                        <h3><i class="fas fa-scale-balanced"></i> The short answer</h3>
+                        <p id="verdictText"></p>
+                    </div>
+
+                    <div class="planner-card">
+                        <h3><i class="fas fa-chart-bar"></i> Where the memory goes</h3>
+                        <div class="vram-bar" id="vramBar" role="img" aria-label="Stacked bar showing weights, KV cache, and runtime allowance shares of total VRAM">
+                            <div class="vram-seg vram-seg--weights" id="segWeights"></div>
+                            <div class="vram-seg vram-seg--kv" id="segKv"></div>
+                            <div class="vram-seg vram-seg--overhead" id="segOverhead"></div>
+                        </div>
+                        <p class="chart-legend">
+                            <span class="legend-swatch legend-weights"></span> Weights <span id="legendWeights"></span> &nbsp;
+                            <span class="legend-swatch legend-kv"></span> KV cache <span id="legendKv"></span> &nbsp;
+                            <span class="legend-swatch legend-overhead"></span> Runtime allowance <span id="legendOverhead"></span>
+                        </p>
+                        <p class="table-note" id="kvPerTokenNote"></p>
+                    </div>
+
+                    <div class="planner-card">
+                        <div class="schedule-head">
+                            <h3><i class="fas fa-table"></i> Which GPUs hold it</h3>
+                            <div class="schedule-controls">
+                                <button type="button" class="btn btn-outline btn-small" id="exportCsvBtn"><i class="fas fa-download"></i> Export CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr><th>GPU</th><th>VRAM</th><th>Fits?</th><th>Headroom</th><th>Max context at your batch</th><th>Max requests at your context</th><th>Rough decode ceiling</th></tr>
+                                </thead>
+                                <tbody id="gpuBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">GPU memory and bandwidth are NVIDIA's published specifications, checked December 2026. "Tight" means the estimate fits but leaves under 5% of the card free, which real runtimes often need. The decode ceiling divides memory bandwidth by weight size: generating one token reads roughly all the weights once, so it is an upper bound for a single request, not a benchmark. Batching raises total throughput; it does not raise this per-request ceiling much.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt planner-faq">
+            <div class="section-container">
+                <h2 class="section-title">How it works</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-weight-hanging"></i> Weights are the easy half</h3>
+                        <p>Weight memory is parameters times bits per weight. An 8.03B model at 16 bits needs about 16.1 GB; at Q4_K_M, roughly 5 bits per weight once the quantization scales are counted, it needs about 5 GB. The GGUF figures here are averages, so a real file can land a few percent either side.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-database"></i> The KV cache formula</h3>
+                        <p>Each token stores one key and one value per layer per KV head: 2 &times; layers &times; KV heads &times; head dimension &times; bytes. For Llama 3.1 8B that is 2 &times; 32 &times; 8 &times; 128 &times; 2 = 128 KiB per token, per request. Multiply by context and concurrent requests and it passes the weights quickly. Older models without grouped-query attention, like Llama 2 7B with 32 KV heads, cache four times as much per token at a similar size.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-triangle-exclamation"></i> Why real usage runs higher</h3>
+                        <p>Runtimes reserve memory for activations, temporary buffers, and the CUDA context itself, and allocators fragment. Some servers also pre-allocate the whole KV cache pool up front, so they claim the card even when requests are short. Treat the total here as a floor and keep headroom, which is what the runtime allowance and the "tight" flag are for.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3><i class="fas fa-server"></i> One GPU, or split it?</h3>
+                        <p>This page sizes a single GPU. Splitting a model across cards (tensor parallelism) divides the weights and cache, but adds communication between cards on every token, so two small cards are not the same as one card with double the memory. If nothing here fits, the usual levers are stronger quantization, a shorter context, fewer concurrent requests, or an FP8 KV cache, in roughly that order of pain.</p>
+                    </div>
+                </div>
+                <p class="sources-note">Assumptions and sources: GPU memory and bandwidth from NVIDIA's published specifications (RTX 4090 24 GB GDDR6X at 1,008 GB/s; RTX 5090 32 GB GDDR7 at 1,792 GB/s; L40S 48 GB GDDR6 at 864 GB/s; A100 40 GB and 80 GB HBM2e; H100 SXM 80 GB HBM3 at about 3.35 TB/s; H200 141 GB HBM3e at 4.8 TB/s), cross-checked December 2026 against <a href="https://www.runpod.io/articles/comparison/choosing-gpus" target="_blank" rel="noopener">RunPod's GPU comparison</a> and <a href="https://www.malehlabs.com/articles/l40s-vs-a100-vs-h100-llm-inference" target="_blank" rel="noopener">Maleh Labs' L40S vs A100 vs H100 guide</a>. Model shapes from the published Llama configs, worked through in <a href="https://apidly.com/blog/how-much-vram-llama-3-needs-and-how-to-run-it" target="_blank" rel="noopener">Apidly's Llama 3 VRAM guide</a> and <a href="https://cloudandsre.com/blog/llm-gpu-memory-math-kv-cache/" target="_blank" rel="noopener">Cloud and SRE's KV cache math</a>. Every number on this page is an estimate from those formulas, not a measurement of your stack. Test on the real runtime before you commit to hardware.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
+                <p>Building, writing, and sharing — one commit at a time.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigate</h4>
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../tools.html">Tools</a>
+                <a href="../about.html">About</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/gpu-vram-estimator.js"></script>
+</body>
+</html>

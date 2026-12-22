@@ -16,6 +16,7 @@
   <url><loc>https://vinayduvvada.github.io/tools/fever-sim/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/tools/retry-budget-planner.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/tools/thread-pool-sizer.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vinayduvvada.github.io/tools/gpu-vram-estimator.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- Projects -->
   <url><loc>https://vinayduvvada.github.io/project.html?id=spring-graph</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/project.html?id=spring-mcp-gateway</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -38,4 +39,5 @@
   <url><loc>https://vinayduvvada.github.io/post.html?id=microservices-vs-monolith</loc><lastmod>2025-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=load-balancer-deep-dive</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vinayduvvada.github.io/post.html?id=skills-over-mcp-november-2026</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://vinayduvvada.github.io/post.html?id=coding-agents-tested-in-a-greenhouse</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

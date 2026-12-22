@@ -1,0 +1,48 @@
+/* GPU VRAM Estimator — uses the site variables from css/style.css
+   Dark theme is the default; light theme comes from [data-theme="light"]. */
+
+.planner-page { padding-top: 4.5rem; }
+.planner-card h2, .planner-card h3 {
+    color: var(--text-bright);
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+.field { display: block; margin-bottom: 1.1rem; }
+
+.form-error {
+    background: rgba(229, 9, 20, 0.12);
+    border: 1px solid rgba(229, 9, 20, 0.4);
+    color: #ff6b72;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.chart-card canvas { width: 100%; height: auto; display: block; }
+
+/* GPU VRAM Estimator additions */
+.vram-bar {
+    display: flex; width: 100%; height: 34px; border-radius: var(--radius);
+    overflow: hidden; border: 1px solid var(--border); background: var(--bg-card);
+}
+.vram-seg { height: 100%; min-width: 0; transition: width var(--transition); }
+.vram-seg--weights { background: rgba(229, 9, 20, 0.75); }
+.vram-seg--kv { background: #f5c518; }
+.vram-seg--overhead { background: rgba(140, 140, 140, 0.65); }
+.legend-swatch {
+    display: inline-block; width: 14px; height: 10px; border-radius: 2px;
+    margin-right: 0.3rem; vertical-align: middle;
+}
+.legend-weights { background: rgba(229, 9, 20, 0.75); }
+.legend-kv { background: #f5c518; }
+.legend-overhead { background: rgba(140, 140, 140, 0.65); }
+.fit-badge {
+    display: inline-block; padding: 0.15rem 0.55rem; border-radius: 12px;
+    font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+}
+.fit-yes { background: rgba(46, 160, 90, 0.18); color: #4cc38a; }
+.fit-tight { background: rgba(245, 197, 24, 0.16); color: #f5c518; }
+.fit-no { background: rgba(229, 9, 20, 0.14); color: #ff6b72; }
+.schedule-table td.gpu-name { font-weight: 600; color: var(--text-bright); }
+.schedule-table td.gpu-sub { color: var(--text-muted); font-size: 0.8rem; }

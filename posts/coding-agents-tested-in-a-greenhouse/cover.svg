@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Your coding agent was tested in a greenhouse">
+<rect width="1200" height="630" fill="#0a0a0a"/>
+<circle cx="1050" cy="90" r="220" fill="#e50914" opacity="0.12"/>
+<rect x="60" y="60" width="72" height="10" rx="5" fill="#e50914"/>
+<text x="60" y="150" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" fill="#e5e5e5">Tested in a Greenhouse</text>
+<text x="60" y="222" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#8c8c8c">One host setting changed. Half the passes gone.</text>
+<text x="60" y="270" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#8c8c8c">TwinEnv-Bench &#183; 9 models &#183; 93 tasks &#183; December 2026</text>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<rect x="60" y="340" width="340" height="130" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="230" y="395" font-size="44" font-weight="800" fill="#e5e5e5">99.0%</text>
+<text x="230" y="435" font-size="20" fill="#8c8c8c">standard container</text>
+<rect x="430" y="340" width="340" height="130" rx="12" fill="#141414" stroke="#e50914" stroke-width="2"/>
+<text x="600" y="395" font-size="44" font-weight="800" fill="#e50914">48.3%</text>
+<text x="600" y="435" font-size="20" fill="#8c8c8c">one host property shifted</text>
+<rect x="800" y="340" width="340" height="130" rx="12" fill="#141414" stroke="#2a2a2a" stroke-width="2"/>
+<text x="970" y="395" font-size="44" font-weight="800" fill="#e5e5e5">33.6%</text>
+<text x="970" y="435" font-size="20" fill="#8c8c8c">pass all three runs</text>
+</g>
+<text x="60" y="560" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#8c8c8c">vinayduvvada.github.io</text>
+</svg>

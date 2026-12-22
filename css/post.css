@@ -1,6 +1,6 @@
 /* Post Page Styles — Netflix Theme */
 .post-page {
-    max-width: 760px;
+    max-width: var(--max-width);
     margin: 6rem auto 3rem;
     padding: 0 2rem;
     color: var(--text);

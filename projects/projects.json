@@ -31,6 +31,11 @@
                 "label": "mcpservers.org",
                 "url": "https://mcpservers.org/servers/vinayduvvada/spring-graph",
                 "icon": "fas fa-server"
+            },
+            {
+                "label": "mcpbeat",
+                "url": "https://mcpbeat.com/mcp-servers/vinayduvvada/spring-graph/",
+                "icon": "fas fa-heart-pulse"
             }
         ],
         "imagesPath": "screenshots",
@@ -121,6 +126,11 @@
                 "label": "TensorBlock",
                 "url": "https://www.tensorblock.co/mcp/servers/github-vinayduvvada-spring-mcp-gateway-e822c7f5",
                 "icon": "fas fa-cubes"
+            },
+            {
+                "label": "mcpservers.org",
+                "url": "https://mcpservers.org/servers/vinayduvvada/spring-mcp-gateway",
+                "icon": "fas fa-list"
             }
         ],
         "imagesPath": "screenshots",
@@ -235,6 +245,13 @@
             {
                 "heading": "Honest Limits",
                 "content": "This is version 0.1.0, a first release. Cost numbers are ranges from a dated model of how each client loads tools, not exact counts, and unused detection is evidence from transcripts you opt into, not proof. Where the tool cannot judge, it says so instead of guessing."
+            }
+        ],
+        "links": [
+            {
+                "label": "Cult of Claude",
+                "url": "https://cultofclaude.com/skills/vinayduvvada-toolledger-toolledger/",
+                "icon": "fas fa-wand-magic-sparkles"
             }
         ]
     },
