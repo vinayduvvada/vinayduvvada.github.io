@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool Gateway - AI Design Patterns for Enterprise Systems</title>
+<meta name="description" content="Put one gateway between agents and MCP tools so identity, per-tool RBAC, and audit live in one place. Python, C#, and Spring examples and honest failure modes.">
+<link rel="canonical" href="https://vinayduvvada.github.io/patterns/tool-gateway.html">
+<meta property="og:title" content="Tool Gateway - AI Design Patterns"><meta property="og:description" content="One gateway for auth, per-tool RBAC, and hashed audit logs across all your MCP tools.">
+<meta property="og:url" content="https://vinayduvvada.github.io/patterns/tool-gateway.html"><meta property="og:image" content="https://vinayduvvada.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index, follow">
+<link rel="stylesheet" href="../css/style.css"><style>
+:root{--bg:#0a0a0a;--panel:#161616;--line:#2b2b2b;--text:#f2f2f2;--muted:#b8b8b8;--red:#e50914;--green:#2fbf71;--amber:#f5b942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65}
+a{color:#ff6b72}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.hero{padding:52px 0 30px;background:radial-gradient(700px 320px at 12% 0%,rgba(229,9,20,.28),transparent 60%)}
+.crumb{color:var(--muted)}.eyebrow{color:#ff6b72;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin:.3em 0}h2{font-size:1.7rem;margin:0 0 14px}h3{margin:0 0 8px}
+.intent{font-size:1.3rem;max-width:820px}.lead{color:var(--muted);max-width:820px;font-size:1.08rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.badge{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.pub{background:rgba(47,191,113,.16);color:#7fe3ae}.badge.anchor{color:#ffb3b8;border-color:rgba(229,9,20,.55)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;align-items:start;padding:26px 0 50px}
+.toc{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.toc b{display:block;margin-bottom:10px}.toc a{display:block;color:var(--muted);text-decoration:none;padding:7px 0;border-top:1px solid var(--line)}.toc a:hover{color:#fff}
+section.block{margin:0 0 42px;scroll-margin-top:24px}
+.card,.diagram{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.diagram{overflow-x:auto}.diagram svg{min-width:640px;width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.when{border-top:4px solid var(--green)}.whennot{border-top:4px solid var(--amber)}
+.when h3{color:#7fe3ae}.whennot h3{color:#ffd27a}ul,ol{padding-left:22px}li{margin:8px 0}
+.steps{display:grid;gap:12px}.step{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800}
+.step p{margin:4px 0 0;color:var(--muted)}
+.code-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.code-tabs button{padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;border-radius:999px;font:inherit}
+.code-tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+pre{background:#0f0f0f;border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto;max-width:100%;line-height:1.55}
+.anchorcard{background:linear-gradient(150deg,rgba(229,9,20,.18),#161616 55%);border:1px solid rgba(229,9,20,.45);border-radius:20px;padding:24px}
+.anchorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:16px 0}
+.feat{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:14px}.feat b{display:block;margin-bottom:4px}.feat span{color:var(--muted);font-size:.94rem}
+.btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;margin:6px 8px 0 0}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)!important}
+.recall{display:grid;gap:12px}.q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:16px}
+.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted)}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static}.toc a{display:inline-block;border:0;padding:6px 10px 6px 0}.wrap{padding:0 16px}.hero{padding:36px 0 20px}}
+</style></head><body>
+<header class="header" id="header"><nav class="navbar"><a href="../index.html" class="logo">V<span class="logo-dot">.</span></a><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button><div class="nav-links" id="navLinks"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../projects.html">Projects</a><a href="../tools.html">Tools</a><a href="../patterns.html" class="active">Patterns</a><a href="../about.html">About</a></div></nav></header>
+<header class="hero"><div class="wrap">
+<p class="crumb"><a href="../patterns.html">AI Design Patterns</a> / Agent control</p>
+<p class="eyebrow">Pattern 1 · Agent control</p><h1>Tool Gateway</h1>
+<p class="intent"><strong>Intent:</strong> put one gateway between agents and tools, so every call is identified, authorized, and logged in one place.</p>
+<div class="badges"><span class="badge pub">Published</span><span class="badge anchor">Anchor: spring-mcp-gateway</span><span class="badge">Python · C# · Spring</span><span class="badge">5 min read</span></div>
+<p class="lead">A team wires an agent to five internal tools over MCP. The demo is great. Then security asks a simple question: which users can call the delete tool, and where is the log of who called it last week? Nobody can answer, because every tool server was connected directly to the agent, each with its own auth story or none at all. The fix is boring in the best way: one gateway, one merged tool list, control in one place.</p>
+</div></header>
+<div class="wrap layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+<a href="#diagram">Diagram</a><a href="#when">When to use it</a><a href="#how">How it works</a><a href="#example">Example</a><a href="#failure">Failure modes</a><a href="#built">How I built this</a><a href="#recall">Recall questions</a></nav>
+<main>
+<section class="block" id="diagram"><h2>See it in one picture</h2><div class="diagram"><svg viewBox="0 0 1080 430" role="img" aria-label="Diagram: agent calls go through the tool gateway, which checks identity, RBAC, and audit before routing to tools. Denied calls return 403.">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b72"/></marker></defs>
+<g font-family="Inter,system-ui,sans-serif">
+<rect x="20" y="150" width="190" height="110" rx="18" fill="#1d1d1d" stroke="#3a3a3a"/><text x="115" y="195" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">Agent</text><text x="115" y="224" text-anchor="middle" fill="#b8b8b8" font-size="16">MCP client</text>
+<path d="M215 205h95" stroke="#ff6b72" stroke-width="4" marker-end="url(#arr)"/><text x="262" y="188" text-anchor="middle" fill="#b8b8b8" font-size="15">tool call</text>
+<rect x="320" y="80" width="330" height="250" rx="22" fill="rgba(229,9,20,.14)" stroke="#e50914" stroke-width="2"/>
+<text x="485" y="122" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">Tool Gateway</text>
+<rect x="350" y="145" width="270" height="44" rx="12" fill="#161616" stroke="#3a3a3a"/><text x="485" y="174" text-anchor="middle" fill="#f2f2f2" font-size="17">1. Identity check (OAuth JWT)</text>
+<rect x="350" y="200" width="270" height="44" rx="12" fill="#161616" stroke="#3a3a3a"/><text x="485" y="229" text-anchor="middle" fill="#f2f2f2" font-size="17">2. Per-tool RBAC, deny by default</text>
+<rect x="350" y="255" width="270" height="44" rx="12" fill="#161616" stroke="#3a3a3a"/><text x="485" y="284" text-anchor="middle" fill="#f2f2f2" font-size="17">3. Audit log, argument hashes</text>
+<path d="M655 150h110" stroke="#2fbf71" stroke-width="4" marker-end="url(#arr)"/><text x="710" y="132" text-anchor="middle" fill="#7fe3ae" font-size="15">allowed</text>
+<rect x="775" y="70" width="270" height="64" rx="16" fill="#1d1d1d" stroke="#3a3a3a"/><text x="910" y="110" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Tickets tool</text>
+<rect x="775" y="155" width="270" height="64" rx="16" fill="#1d1d1d" stroke="#3a3a3a"/><text x="910" y="195" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Database tool</text>
+<rect x="775" y="240" width="270" height="64" rx="16" fill="#1d1d1d" stroke="#3a3a3a"/><text x="910" y="280" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Deploy tool</text>
+<path d="M485 335v48" stroke="#f5b942" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="330" y="388" width="310" height="36" rx="18" fill="rgba(245,185,66,.14)" stroke="#f5b942"/><text x="485" y="412" text-anchor="middle" fill="#ffd27a" font-size="16" font-weight="700">Denied: 403, logged, tool never runs</text>
+</g></svg></div>
+<p class="muted">Allowed calls route by tool name to the right upstream. Denied calls stop at the gateway, get logged, and the tool never runs.</p></section>
+
+<section class="block" id="when"><h2>When to use it, and when not</h2><div class="two">
+<div class="card when"><h3>Use it when</h3><ul>
+<li>More than one MCP server, or more than one team consuming the same tools.</li>
+<li>Tools that can change state: writes, deletes, deploys, payments.</li>
+<li>You need one answer to who called what, when, and whether it was allowed.</li>
+<li>Different users or agents should see different subsets of the same catalog.</li></ul></div>
+<div class="card whennot"><h3>Skip it when</h3><ul>
+<li>A single local tool on a developer laptop, where the user owns the machine.</li>
+<li>A throwaway prototype with read-only public data and no audit need.</li>
+<li>Latency is so tight that one extra hop matters more than control. Measure first, this is rare for tool calls.</li></ul></div>
+</div></section>
+
+<section class="block" id="how"><h2>How it works</h2><div class="steps">
+<div class="step"><div class="num">1</div><div><h3>Federate</h3><p>The gateway fans out tools/list to upstream MCP servers, merges the results, and routes tools/call by tool name.</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>Identify</h3><p>Identity is checked at the gateway, for example an OAuth 2.1 JWT, before any tool runs.</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>Authorize</h3><p>Per-tool RBAC decides allow or deny, deny by default, exact names and trailing wildcard patterns.</p></div></div>
+<div class="step"><div class="num">4</div><div><h3>Audit</h3><p>Every call writes caller, tool, decision, timing, and a hash of the arguments. Values are never stored, so secrets stay out of the log.</p></div></div>
+<div class="step"><div class="num">5</div><div><h3>Degrade gracefully</h3><p>If one upstream is down, its tools return a labelled gateway error entry instead of breaking the whole merged list.</p></div></div>
+</div></section>
+
+<section class="block" id="example"><h2>Example</h2>
+<p class="muted">The pattern is language neutral. The flow first, then the same shape in Python, C#, and Spring.</p>
+<div class="code-tabs" role="tablist" aria-label="Code examples">
+<button role="tab" id="tab-generic" aria-controls="panel-generic" aria-selected="true">Generic</button>
+<button role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1">Python</button>
+<button role="tab" id="tab-csharp" aria-controls="panel-csharp" aria-selected="false" tabindex="-1">C#</button>
+<button role="tab" id="tab-spring" aria-controls="panel-spring" aria-selected="false" tabindex="-1">Spring</button></div>
+<div class="code-panel" role="tabpanel" id="panel-generic" aria-labelledby="tab-generic"><pre><code>on tool_call(caller, tool, arguments):
+    if not policy.allows(caller, tool):        # deny by default
+        audit.denied(caller, tool)
+        return error 403 "tool not allowed"
+    result = router.route(tool, arguments)     # route by tool name
+    audit.allowed(caller, tool, hash(arguments))
+    return result</code></pre></div>
+<div class="code-panel" role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><pre><code>def call_tool(caller, tool, arguments):
+    if not policy.allows(caller, tool):
+        audit.denied(caller, tool)
+        raise PermissionError("tool not allowed")
+    result = router.route(tool, arguments)
+    audit.allowed(caller, tool, hash_args(arguments))
+    return result</code></pre></div>
+<div class="code-panel" role="tabpanel" id="panel-csharp" aria-labelledby="tab-csharp" hidden><pre><code>async Task&lt;object&gt; CallToolAsync(Caller caller, string tool, JsonElement args)
+{
+    if (!policy.Allows(caller, tool))
+    {
+        audit.Denied(caller, tool);
+        throw new UnauthorizedAccessException("tool not allowed");
+    }
+    var result = await router.RouteAsync(tool, args);
+    audit.Allowed(caller, tool, HashArgs(args));
+    return result;
+}</code></pre></div>
+<div class="code-panel" role="tabpanel" id="panel-spring" aria-labelledby="tab-spring" hidden><pre><code>@PostMapping("/mcp")
+ResponseEntity&lt;?&gt; call(@RequestBody ToolCall call, Authentication auth) {
+  if (!policy.allows(auth, call.tool())) {
+    audit.denied(auth, call);
+    return ResponseEntity.status(403).body("tool not allowed");
+  }
+  var result = router.route(call);
+  audit.allowed(auth, call, result); // hashes arguments, never stores values
+  return ResponseEntity.ok(result);
+}</code></pre></div>
+<p class="muted">This is the shape, not the whole gateway. The real work is federation, policy matching, and keeping audit records useful without leaking values.</p></section>
+
+<section class="block" id="failure"><h2>Failure modes and honest limits</h2><div class="card"><ul>
+<li>The gateway is a new single point of failure. Run it like infrastructure, with health checks and more than one instance.</li>
+<li>Tool name collisions across upstreams need a naming rule, or routing gets ambiguous.</li>
+<li>RBAC patterns can overlap. First match wins is simple, but overlapping wildcards need tests.</li>
+<li>A gateway controls calls, not intent. An allowed tool can still be misused by a prompt-injected agent.</li>
+<li>Audit hashes prove what was called, not what the values were. Investigations need upstream logs too.</li></ul></div></section>
+
+<section class="block" id="built"><h2>How I built this</h2><div class="anchorcard">
+<p class="eyebrow">Anchor project</p><h3 style="font-size:1.5rem">spring-mcp-gateway</h3>
+<p>My implementation of this pattern, built for enterprise teams that run more than one MCP server and need control in one place. It federates upstream servers over Streamable HTTP and routes calls by tool name. If an upstream is down, its tools return a labelled gateway error instead of breaking the whole list.</p>
+<div class="anchorgrid">
+<div class="feat"><b>Federation</b><span>Merged tool catalog from many MCP servers, routed by name.</span></div>
+<div class="feat"><b>OAuth 2.1 JWT</b><span>Resource server auth, off by default for local evaluation.</span></div>
+<div class="feat"><b>Per-tool RBAC</b><span>Exact and wildcard patterns, first match wins, deny by default.</span></div>
+<div class="feat"><b>Hashed audit</b><span>Structured JSON log, argument hashes, values never stored.</span></div>
+<div class="feat"><b>Discovery</b><span>Server Card and well-known catalog so clients can find it.</span></div>
+<div class="feat"><b>Honest limits</b><span>No rate limiting, multi-tenancy, or dynamic discovery yet.</span></div>
+</div>
+<p>Published on Maven Central and in the Official MCP Registry.</p>
+<p><a class="btn" href="https://github.com/vinayduvvada/spring-mcp-gateway">GitHub repo</a><a class="btn ghost" href="https://central.sonatype.com/artifact/io.github.vinayduvvada/spring-mcp-gateway-starter">Maven Central</a><a class="btn ghost" href="https://github.com/vinayduvvada/ai-design-patterns/blob/main/patterns/tool-gateway.md">Pattern source</a></p>
+</div></section>
+
+<section class="block" id="recall"><h2>Recall questions</h2><p class="muted">Answer these out loud. If you can, you own the pattern.</p><div class="recall">
+<div class="q"><strong>1.</strong> Why does direct agent-to-tool wiring fail the first security review?</div>
+<div class="q"><strong>2.</strong> What three checks happen at the gateway before a tool runs?</div>
+<div class="q"><strong>3.</strong> Why does the audit log store argument hashes instead of argument values?</div>
+</div><p style="margin-top:22px"><a class="btn ghost" href="../patterns.html">← Back to all patterns</a></p></section>
+</main></div>
+<footer><div class="wrap">AI Design Patterns for Enterprise Systems, by Vinay Duvvada. Text CC BY, code MIT. Source in the <a href="https://github.com/vinayduvvada/ai-design-patterns">ai-design-patterns repository</a>.</div></footer>
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.code-tabs [role=tab]'));function select(tab){tabs.forEach(function(x){var on=x===tab;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach(function(tab,i){tab.addEventListener('click',function(){select(tab);});tab.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){select(n);n.focus();}});});})();
+</script><script src="../js/theme.js"></script><script src="../js/main.js"></script></body></html>
