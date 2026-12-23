@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html><html lang="en"><head>
+    <script>(function(){try{var m=localStorage.getItem('theme');if(m!=='dark'&&m!=='light'&&m!=='system')m='dark';var r=m==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',r);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tool Gateway - AI Design Patterns for Enterprise Systems</title>
 <meta name="description" content="Put one gateway between agents and MCP tools so identity, per-tool RBAC, and audit live in one place. Python, C#, and Spring examples and honest failure modes.">
 <link rel="canonical" href="https://vinayduvvada.github.io/patterns/tool-gateway.html">
@@ -8,50 +9,69 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css"><style>
-:root{--bg:#0a0a0a;--panel:#161616;--line:#2b2b2b;--text:#f2f2f2;--muted:#b8b8b8;--red:#e50914;--green:#2fbf71;--amber:#f5b942}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65}
-a{color:#ff6b72}.wrap{max-width:var(--max-width);margin:0 auto;padding:0}
-.pattern-hero{padding:7rem 2rem 2rem;background:radial-gradient(700px 320px at 12% 0%,rgba(229,9,20,.28),transparent 60%)}
-.crumb{color:var(--muted)}.eyebrow{color:#ff6b72;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
-h1{font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:.3em 0}h2{font-size:1.7rem;margin:0 0 14px}h3{margin:0 0 8px}
-.intent{font-size:1.2rem;max-width:none}.lead{color:var(--muted);max-width:none;font-size:1.05rem}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.badge{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.badge.pub{background:rgba(47,191,113,.16);color:#7fe3ae}.badge.anchor{color:#ffb3b8;border-color:rgba(229,9,20,.55)}
-.layout-shell{padding:0 2rem}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;align-items:start;padding:26px 0 50px}
-.toc{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.toc b{display:block;margin-bottom:10px}.toc a{display:block;color:var(--muted);text-decoration:none;padding:7px 0;border-top:1px solid var(--line)}.toc a:hover{color:#fff}
-section.block{margin:0 0 42px;scroll-margin-top:24px}
-.card,.diagram{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pattern-hero{padding:0 0 1rem}
+.wrap{max-width:var(--max-width);margin:0 auto}
+.crumb{color:var(--text-muted);margin-bottom:1rem}.crumb a{color:var(--primary);font-weight:600}
+.pattern-hero h1{font-size:2.5rem;font-weight:800;color:var(--text-bright);line-height:1.15;margin-bottom:1rem}
+.intent{font-size:1.15rem;color:var(--text);margin-bottom:1rem}
+.lead{color:var(--text-muted);font-size:1.05rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
+.badge{font-size:.8rem;font-weight:600;padding:.3rem .8rem;border-radius:20px;border:1px solid var(--border);color:var(--text-muted);background:var(--bg-elevated)}
+.badge.pub{color:#2fbf71;border-color:rgba(47,191,113,.5)}
+.badge.anchor{color:var(--primary);border-color:rgba(229,9,20,.5)}
+.layout-shell{padding:0 2rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2.5rem;align-items:start;padding:6.5rem 0 4rem}
+.content-col{min-width:0;grid-column:2;grid-row:1}
+.toc{position:sticky;top:6.5rem;max-height:calc(100vh - 7.5rem);overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.toc b{display:block;margin-bottom:.5rem;color:var(--text-bright)}
+.toc a{display:block;color:var(--text-muted);padding:.45rem .6rem;border-top:1px solid var(--border);border-radius:8px;transition:color .2s,background .2s,box-shadow .2s}
+.toc a:hover{color:var(--primary)}
+.toc a.active{color:var(--primary);font-weight:700;background:rgba(229,9,20,.12);box-shadow:inset 3px 0 0 var(--primary)}
+.toc.toc-fixed{position:fixed;z-index:900}
+section.block{margin:0 0 2.5rem;scroll-margin-top:6.5rem}
+section.block h2{font-size:1.6rem;color:var(--text-bright);margin-bottom:1rem}
+.card,.diagram{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
 .diagram{overflow-x:auto}.diagram svg{min-width:640px;width:100%;height:auto;display:block}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
-.when{border-top:4px solid var(--green)}.whennot{border-top:4px solid var(--amber)}
-.when h3{color:#7fe3ae}.whennot h3{color:#ffd27a}ul,ol{padding-left:22px}li{margin:8px 0}
-.steps{display:grid;gap:12px}.step{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.step .num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800}
-.step p{margin:4px 0 0;color:var(--muted)}
-.code-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.code-tabs button{padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;border-radius:999px;font:inherit}
-.code-tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-pre{background:#0f0f0f;border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto;max-width:100%;line-height:1.55}
-.anchorcard{background:linear-gradient(150deg,rgba(229,9,20,.18),#161616 55%);border:1px solid rgba(229,9,20,.45);border-radius:20px;padding:24px}
-.anchorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:16px 0}
-.feat{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:14px}.feat b{display:block;margin-bottom:4px}.feat span{color:var(--muted);font-size:.94rem}
-.btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;margin:6px 8px 0 0}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)!important}
-.recall{display:grid;gap:12px}.q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:16px}
-.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 2rem 42px;color:var(--muted)}
-@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static}.toc a{display:inline-block;border:0;padding:6px 10px 6px 0}}@media(max-width:768px){.pattern-hero{padding:6rem 1.5rem 1.5rem}.layout-shell{padding:0 1.5rem}footer{padding-left:1.5rem;padding-right:1.5rem}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem}
+.when{border-top:4px solid #2fbf71}.whennot{border-top:4px solid #f5b942}
+.when h3{color:#2fbf71}.whennot h3{color:#d99a16}
+ul,ol{padding-left:1.4rem}li{margin:.5rem 0;color:var(--text)}
+.steps{display:grid;gap:.75rem}
+.step{display:flex;gap:1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem}
+.step .num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800}
+.step h3{color:var(--text-bright)}.step p{margin:.25rem 0 0;color:var(--text-muted)}
+.code-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.code-tabs button{padding:.5rem 1rem;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);cursor:pointer;border-radius:20px;font:inherit}
+.code-tabs button[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+pre{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;overflow-x:auto;max-width:100%;line-height:1.55;color:var(--text)}
+.anchorcard{background:linear-gradient(150deg,rgba(229,9,20,.14),var(--bg-card) 55%);border:1px solid rgba(229,9,20,.45);border-radius:var(--radius-lg);padding:1.5rem}
+.anchorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.75rem;margin:1rem 0}
+.feat{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem}
+.feat b{display:block;margin-bottom:.25rem;color:var(--text-bright)}.feat span{color:var(--text-muted);font-size:.94rem}
+.recall{display:grid;gap:.75rem}
+.q{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:var(--radius);padding:1rem;color:var(--text)}
+.muted{color:var(--text-muted)}
+[data-theme="light"] .diagram svg rect{fill:#f0f0f0;stroke:#d8d8d8}
+[data-theme="light"] .diagram svg text{fill:#333}
+@media(max-width:860px){.layout{display:flex;flex-direction:column;gap:1rem;padding:6rem 0 3rem}.content-col{display:contents}.pattern-hero{order:1}.toc{order:2;min-width:0;max-width:100%;position:sticky;top:4.75rem;z-index:900;display:flex;gap:.25rem;overflow-x:auto;overflow-y:hidden;max-height:none;padding:.6rem;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc b{display:none}.toc a{flex:0 0 auto;white-space:nowrap;border:0;padding:.4rem .7rem}.toc a.active{box-shadow:inset 0 -3px 0 var(--primary)}main{order:3;width:100%;min-width:0}section.block{scroll-margin-top:8.5rem}}
+@media(max-width:768px){.layout-shell{padding:0 1.5rem}.pattern-hero h1{font-size:2rem}}
 </style></head><body>
-<header class="header" id="header"><nav class="navbar"><a href="../index.html" class="logo">V<span class="logo-dot">.</span></a><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button><div class="nav-links" id="navLinks"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../projects.html">Projects</a><a href="../tools.html">Tools</a><a href="../patterns.html" class="active">Patterns</a><a href="../about.html">About</a></div><button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button></nav></header>
-<header class="pattern-hero"><div class="wrap">
-<p class="crumb"><a href="../patterns.html">AI Design Patterns</a> / Agent control</p>
-<p class="eyebrow">Agent control</p><h1>Tool Gateway</h1>
-<p class="intent"><strong>Intent:</strong> put one gateway between agents and tools, so every call is identified, authorized, and logged in one place.</p>
-<div class="badges"><span class="badge pub">Published</span><span class="badge anchor">Anchor: spring-mcp-gateway</span><span class="badge">Python · C# · Spring</span><span class="badge">5 min read</span></div>
-<p class="lead">A team wires an agent to five internal tools over MCP. The demo is great. Then security asks a simple question: which users can call the delete tool, and where is the log of who called it last week? Nobody can answer, because every tool server was connected directly to the agent, each with its own auth story or none at all. The fix is boring in the best way: one gateway, one merged tool list, control in one place.</p>
-</div></header>
+<!-- Header rendered by /js/layout.js -->
+    <header id="site-header" class="header"></header>
 <div class="layout-shell"><div class="wrap layout">
 <nav class="toc" aria-label="On this page"><b>On this page</b>
 <a href="#diagram">Diagram</a><a href="#when">When to use it</a><a href="#how">How it works</a><a href="#example">Example</a><a href="#failure">Failure modes</a><a href="#built">How I built this</a><a href="#recall">Recall questions</a></nav>
+<div class="content-col">
+<header class="pattern-hero">
+<p class="crumb"><a href="../patterns.html">AI Design Patterns</a> / Agent control</p>
+<h1>Tool Gateway</h1>
+<p class="intent"><strong>Intent:</strong> put one gateway between agents and tools, so every call is identified, authorized, and logged in one place.</p>
+<div class="badges"><span class="badge pub">Published</span><span class="badge anchor">Anchor: spring-mcp-gateway</span><span class="badge">Python · C# · Spring</span><span class="badge">5 min read</span></div>
+<p class="lead">A team wires an agent to five internal tools over MCP. The demo is great. Then security asks a simple question: which users can call the delete tool, and where is the log of who called it last week? Nobody can answer, because every tool server was connected directly to the agent, each with its own auth story or none at all. The fix is boring in the best way: one gateway, one merged tool list, control in one place.</p>
+</header>
 <main>
 <section class="block" id="diagram"><h2>See it in one picture</h2><div class="diagram"><svg viewBox="0 0 1080 430" role="img" aria-label="Diagram: agent calls go through the tool gateway, which checks identity, RBAC, and audit before routing to tools. Denied calls return 403.">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff6b72"/></marker></defs>
@@ -155,16 +175,69 @@ ResponseEntity&lt;?&gt; call(@RequestBody ToolCall call, Authentication auth) {
 <div class="feat"><b>Honest limits</b><span>No rate limiting, multi-tenancy, or dynamic discovery yet.</span></div>
 </div>
 <p>Published on Maven Central and in the Official MCP Registry.</p>
-<p><a class="btn" href="https://github.com/vinayduvvada/spring-mcp-gateway">GitHub repo</a><a class="btn ghost" href="https://central.sonatype.com/artifact/io.github.vinayduvvada/spring-mcp-gateway-starter">Maven Central</a><a class="btn ghost" href="https://github.com/vinayduvvada/ai-design-patterns/blob/main/patterns/tool-gateway.md">Pattern source</a></p>
+<p><a class="btn btn-primary" href="https://github.com/vinayduvvada/spring-mcp-gateway">GitHub repo</a><a class="btn btn-outline" href="https://central.sonatype.com/artifact/io.github.vinayduvvada/spring-mcp-gateway-starter">Maven Central</a><a class="btn btn-outline" href="https://github.com/vinayduvvada/ai-design-patterns/blob/main/patterns/tool-gateway.md">Pattern source</a></p>
 </div></section>
 
 <section class="block" id="recall"><h2>Recall questions</h2><p class="muted">Answer these out loud. If you can, you own the pattern.</p><div class="recall">
 <div class="q"><strong>1.</strong> Why does direct agent-to-tool wiring fail the first security review?</div>
 <div class="q"><strong>2.</strong> What three checks happen at the gateway before a tool runs?</div>
 <div class="q"><strong>3.</strong> Why does the audit log store argument hashes instead of argument values?</div>
-</div><p style="margin-top:22px"><a class="btn ghost" href="../patterns.html">← Back to all patterns</a></p></section>
-</main></div></div>
-<footer><div class="wrap">AI Design Patterns for Enterprise Systems, by Vinay Duvvada. Text CC BY, code MIT. Source in the <a href="https://github.com/vinayduvvada/ai-design-patterns">ai-design-patterns repository</a>.</div></footer>
+</div><p style="margin-top:22px"><a class="btn btn-outline" href="../patterns.html">← Back to all patterns</a></p></section>
+</main></div></div></div>
+<!-- Footer rendered by /js/layout.js -->
+    <footer id="site-footer" class="footer"></footer>
 <script>
 (function(){var tabs=[].slice.call(document.querySelectorAll('.code-tabs [role=tab]'));function select(tab){tabs.forEach(function(x){var on=x===tab;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}tabs.forEach(function(tab,i){tab.addEventListener('click',function(){select(tab);});tab.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){select(n);n.focus();}});});})();
-</script><script src="../js/theme.js"></script><script src="../js/main.js"></script></body></html>
+</script><script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+var toc=document.querySelector('.toc');
+var sections=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+var current=null;
+function setActive(id){
+  if(id===current)return;current=id;
+  links.forEach(function(a){
+    var on=a.getAttribute('href')==='#'+id;
+    a.classList.toggle('active',on);
+    if(on){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}
+    if(on&&window.innerWidth<=860&&toc){toc.scrollTo({left:(a.offsetLeft-toc.offsetLeft)-toc.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}
+  });
+}
+if('IntersectionObserver' in window){
+  var visible={};
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){visible[e.target.id]=e.isIntersecting;});
+    for(var i=0;i<sections.length;i++){if(visible[sections[i].id]){setActive(sections[i].id);return;}}
+  },{rootMargin:'-25% 0px -65% 0px',threshold:0});
+  sections.forEach(function(sec){io.observe(sec);});
+}
+var ticking=false;
+window.addEventListener('scroll',function(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;dockToc();
+    var nearBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-100;
+    if(nearBottom&&sections.length){setActive(sections[sections.length-1].id);return;}
+    if(window.scrollY<40&&sections.length){setActive(sections[0].id);}
+  });
+},{passive:true});
+var footer=document.querySelector('.footer');
+function dockToc(){
+  if(!toc||!footer)return;
+  var top=window.innerWidth<=860?76:104;
+  var rect=toc.getBoundingClientRect();
+  var shouldFix=footer.getBoundingClientRect().top<top+rect.height+16&&window.scrollY>0;
+  if(shouldFix&&!toc.classList.contains('toc-fixed')){
+    toc.style.left=rect.left+'px';toc.style.width=rect.width+'px';toc.style.top=top+'px';
+    toc.classList.add('toc-fixed');
+    if(window.innerWidth<=860){var m=document.querySelector('main');if(m)m.style.marginTop=(rect.height+16)+'px';}
+  }else if(!shouldFix&&toc.classList.contains('toc-fixed')){
+    toc.classList.remove('toc-fixed');toc.style.left='';toc.style.width='';toc.style.top='';
+    var m2=document.querySelector('main');if(m2)m2.style.marginTop='';
+  }
+}
+window.addEventListener('resize',function(){toc.classList.remove('toc-fixed');toc.style.left='';toc.style.width='';toc.style.top='';var m=document.querySelector('main');if(m)m.style.marginTop='';dockToc();});
+links.forEach(function(a){a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});});
+setActive(location.hash?location.hash.slice(1):(sections[0]&&sections[0].id));
+})();
+</script><script src="../js/layout.js"></script><script src="../js/theme.js"></script><script src="../js/nav.js"></script></body></html>

@@ -89,9 +89,11 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
+    overflow-x: hidden;
     font-family: var(--font);
     line-height: 1.6;
     background: var(--bg);
@@ -1944,4 +1946,25 @@ body .table-wrap table, body .planner-table-wrap table, body .sig-table-wrap tab
     .field-row { grid-template-columns: 1fr; }
     .result-cards { grid-template-columns: 1fr; }
     .form-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* Reserved space for JS-rendered header and footer, measured heights */
+#site-header {
+    min-height: 79px;
+}
+
+#site-footer {
+    min-height: 446px;
+}
+
+@media (max-width: 768px) {
+    #site-footer {
+        min-height: 712px;
+    }
+}
+
+@media (max-width: 480px) {
+    #site-header {
+        min-height: 71px;
+    }
 }

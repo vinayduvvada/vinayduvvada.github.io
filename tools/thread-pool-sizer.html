@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>(function(){try{var m=localStorage.getItem('theme');if(m!=='dark'&&m!=='light'&&m!=='system')m='dark';var r=m==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',r);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thread Pool Sizer: How Many Threads Do You Need? Free | Vinay Duvvada</title>
@@ -9,7 +10,7 @@
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vinay Duvvada">
     <meta name="google-site-verification" content="iBnhOBTZV-cc5o_iP-deFidw2Bjm3Wxk4gGlQmY2gJs">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vinay Duvvada">
     <meta property="og:title" content="Thread Pool Sizer: How Many Threads Do You Need? Free">
@@ -57,22 +58,8 @@
     <link rel="stylesheet" href="../css/thread-pool-sizer.css">
 </head>
 <body>
-    <header class="header" id="header">
-        <nav class="navbar">
-            <a href="../index.html" class="logo">V<span class="logo-dot">.</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-links" id="navLinks">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html">Blog</a>
-                <a href="../projects.html">Projects</a>
-                <a href="../tools.html" class="active">Tools</a>
-                <a href="../about.html">About</a>
-            </div>
-            <button class="theme-toggle" aria-label="Dark theme" title="Dark"><i class="fas fa-moon"></i></button>
-        </nav>
-    </header>
+    <!-- Header rendered by /js/layout.js -->
+    <header id="site-header" class="header"></header>
 
     <main class="planner-page">
         <section class="section planner-hero">
@@ -272,35 +259,10 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <a href="../index.html" class="footer-logo">V<span class="logo-dot">.</span></a>
-                <p>Building, writing, and sharing — one commit at a time.</p>
-            </div>
-            <div class="footer-nav">
-                <h4>Navigate</h4>
-                <a href="../index.html">Home</a>
-                <a href="../blog.html">Blog</a>
-                <a href="../projects.html">Projects</a>
-                <a href="../tools.html">Tools</a>
-                <a href="../about.html">About</a>
-            </div>
-            <div class="footer-social">
-                <h4>Connect</h4>
-                <div class="social-icons">
-                    <a href="https://github.com/vinayduvvada" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/vinayduvvada" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="mailto:vinay.chowdary518@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025-2026 Vinay Duvvada. All rights reserved.</p>
-        </div>
-    </footer>
+    <!-- Footer rendered by /js/layout.js -->
+    <footer id="site-footer" class="footer"></footer>
 
-    <script src="../js/theme.js"></script>
+    <script src="../js/layout.js"></script><script src="../js/theme.js"></script>
     <script src="../js/nav.js"></script>
     <script src="../js/thread-pool-sizer.js"></script>
 </body>
